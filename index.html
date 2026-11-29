@@ -462,7 +462,6 @@
         .favorite-btn.active {
             color: var(--fav-active);
         }
-        /* --- Доступность: фокус, цветовая схема, уменьшенное движение --- */
         select:focus-visible, #search-input:focus-visible { outline: 3px solid var(--link-color); outline-offset: 2px; }
         html { color-scheme: light; }
         html:has(body.dark-mode) { color-scheme: dark; }
@@ -1363,20 +1362,17 @@
             "Содержимое папки Windows & Office": "https://disk.yandex.ru/d/F8wP3MGbPxX8zw"
         };
 
-        // ПОРЯДОК КЛЮЧЕЙ: JS ставит ключи-числа ('2019') ПЕРВЫМИ и по возрастанию, игнорируя порядок записи.
-        // Поэтому рядом с нечисловыми ключами пишите 'Server 2019', а не '2019' (иначе в консоли будет предупреждение).
         (function checkOrder(o, p) {
             const k = Object.keys(o), n = k.filter(x => /^\d+$/.test(x)).length;
             if (n && n < k.length) console.warn('Порядок ключей искажён JS:', p.join(' ➔ '), k);
             k.forEach(x => { if (typeof o[x] === 'object') checkOrder(o[x], p.concat(x)); });
         })(data, []);
 
-        // --- Поиск: вспомогательные функции ---
         const RU_KEYS = 'йцукенгшщзхъфывапролджэячсмитьбю', EN_KEYS = "qwertyuiop[]asdfghjkl;'zxcvbnm,.";
         const OFFICE_YEARS = [2007, 2010, 2013, 2016, 2019, 2021, 2024];
-        function toEn(s) { return [...s].map(c => EN_KEYS[RU_KEYS.indexOf(c)] ?? c).join(''); }  // «цштвщцы» → «windows»
-        function splitDigits(s) { return s.replace(/([a-zа-я])(\d)/g, '$1 $2').replace(/(\d)([a-zа-я])/g, '$1 $2'); }  // «windows11» → «windows 11»
-        function stripDates(s) { return s.replace(/\s*\(\d{2}\.\d{2}\.\d{4}\)/g, ''); }  // даты разделов не участвуют в поиске
+        function toEn(s) { return [...s].map(c => EN_KEYS[RU_KEYS.indexOf(c)] ?? c).join(''); }
+        function splitDigits(s) { return s.replace(/([a-zа-я])(\d)/g, '$1 $2').replace(/(\d)([a-zа-я])/g, '$1 $2'); }
+        function stripDates(s) { return s.replace(/\s*\(\d{2}\.\d{2}\.\d{4}\)/g, ''); }
         function expandYears(s) { return s.replace(/(20\d\d)-(20\d\d)/g, (m, a, b) => m + ' ' + OFFICE_YEARS.filter(y => y >= +a && y <= +b).join(' ')); }
 
         const sourceDescs = {
@@ -1687,8 +1683,6 @@
             return card;
         }
 
-        // Инициализация дерева происходит после объявления всех вспомогательных функций
-
         const searchAliases = {
             "win": "windows",
             "цш": "windows",
@@ -1764,7 +1758,7 @@
             'aarch64': 'arm64', 'ltsc': 'enterprise', 'ltsb': 'enterprise',
             'rufus': 'usb', 'руфус': 'usb', 'ventoy': 'usb', 'вентой': 'usb', 'флешка': 'usb'
         });
-        function searchFor(q) {  // алиас ДОБАВЛЯЕТ вариант (OR), а не заменяет слово
+        function searchFor(q) {
             const variants = q.split(/\s+/).filter(Boolean).map(t => [t, searchAliases[t]].filter(Boolean));
             const groups = variants.map(v => v.map(x => new RegExp('(^|[\\s\\[\\]\\(\\)\\-_,])' + escapeRegExp(x), 'i')));
             return { tokens: variants.flat(), results: flatData.filter(it => groups.every(g => g.some(rx => rx.test(it.searchText)))) };
@@ -1827,7 +1821,7 @@
                 selectionToolbar.style.display = 'none';
                 searchResultsContainer.style.display = 'block';
 
-                let found = null;  // как набрано → «windows 11» (если слитно) → другая раскладка
+                let found = null;
                 for (const cand of new Set([rawQuery, splitDigits(rawQuery), splitDigits(toEn(rawQuery))])) {
                     found = searchFor(cand);
                     if (found.results.length) break;
