@@ -47,6 +47,12 @@
             --fav-active: #b36b00; 
             --fav-inactive: #8a8a8a;
             --fav-hover: #e09410;
+            --card-active-border: #0078d4;
+            --card-active-bg: #e9f6ff;
+            --card-hover-bg: #f0f6fc;
+            --badge-rec-bg: #dff6dd;
+            --badge-rec-color: #0b5a2f;
+            --modal-overlay: rgba(0, 0, 0, 0.55);
         }
 
         body.dark-mode {
@@ -73,6 +79,12 @@
             --fav-active: #F4B23D;
             --fav-inactive: #8a8a8a;
             --fav-hover: #ffd075;
+            --card-active-border: #4db2ff;
+            --card-active-bg: #1c2e3d;
+            --card-hover-bg: #363636;
+            --badge-rec-bg: #143d25;
+            --badge-rec-color: #6ccb8b;
+            --modal-overlay: rgba(0, 0, 0, 0.75);
         }
 
         body {
@@ -94,9 +106,224 @@
             from { opacity: 0; transform: translateY(-5px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        #main > div, select, .desc, .search-result-item {
-            animation: fadeIn 0.3s ease-out;
+        #main > div, select, .desc, .search-result-item, .wizard-card {
+            animation: fadeIn 0.25s ease-out;
         }
+
+        .ui-mode-bar {
+            margin-bottom: 16px;
+            width: 100%;
+        }
+        .ui-mode-switch {
+            display: flex;
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid var(--item-border);
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: var(--item-bg);
+        }
+        .ui-mode-btn {
+            flex: 1 1 50%;
+            background: none;
+            border: none;
+            padding: 10px 14px;
+            font-size: 14px;
+            font-family: inherit;
+            color: var(--hint-color);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 6px;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .ui-mode-btn + .ui-mode-btn {
+            border-left: 1px solid var(--item-border);
+        }
+        .ui-mode-btn:hover {
+            background-color: var(--card-hover-bg);
+            color: var(--text-color);
+        }
+        .ui-mode-btn.active {
+            background-color: var(--btn-primary-bg);
+            color: white;
+            font-weight: 600;
+        }
+
+        .wizard-question-box {
+            text-align: center;
+            margin: 10px 0 18px 0;
+        }
+        .wizard-question-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-color);
+            margin: 0 0 6px 0;
+        }
+        .wizard-question-sub {
+            font-size: 14px;
+            color: var(--hint-color);
+            margin: 0;
+        }
+        .wizard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .wizard-card {
+            background-color: var(--item-bg);
+            border: 1px solid var(--item-border);
+            border-radius: 12px;
+            padding: 18px 16px;
+            text-align: left;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s, border-color 0.2s;
+            box-shadow: 0 2px 5px var(--item-shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-family: inherit;
+            color: var(--text-color);
+            position: relative;
+        }
+        .wizard-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 14px var(--item-shadow-hover);
+            background-color: var(--card-hover-bg);
+            border-color: var(--h1-color);
+        }
+        .wizard-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .wizard-card-icon {
+            font-size: 26px;
+            line-height: 1;
+            color: var(--h1-color);
+            display: flex;
+            align-items: center;
+        }
+        .wizard-badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 10px;
+            background-color: var(--badge-rec-bg);
+            color: var(--badge-rec-color);
+            white-space: nowrap;
+        }
+        .wizard-badge.neutral {
+            background-color: var(--desc-bg);
+            color: var(--h1-color);
+        }
+        .wizard-card-title {
+            font-weight: 700;
+            font-size: 16px;
+            line-height: 1.35;
+        }
+        .wizard-card-desc {
+            font-size: 13px;
+            color: var(--hint-color);
+            line-height: 1.45;
+        }
+        .wizard-result-badge {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 6px;
+            margin-bottom: 6px;
+            background-color: var(--badge-rec-bg);
+            color: var(--badge-rec-color);
+        }
+        .wizard-result-badge.alt {
+            background-color: var(--desc-bg);
+            color: var(--h1-color);
+        }
+        .wizard-result-note {
+            font-size: 13px;
+            color: var(--hint-color);
+            margin-top: 8px;
+            line-height: 1.45;
+        }
+        .wizard-footer-switch {
+            text-align: center;
+            margin-top: 22px;
+            padding-top: 14px;
+            border-top: 1px dashed var(--item-border);
+            font-size: 13px;
+            color: var(--hint-color);
+        }
+        .wizard-link-btn {
+            background: none;
+            border: none;
+            color: var(--link-color);
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 13px;
+            font-family: inherit;
+            padding: 0;
+        }
+
+        .ui-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: var(--modal-overlay);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+            animation: fadeIn 0.25s ease-out;
+        }
+        .ui-modal-overlay.open { display: flex; }
+        .ui-modal {
+            background-color: var(--bg-color);
+            border: 1px solid var(--item-border);
+            border-radius: 16px;
+            max-width: 620px;
+            width: 100%;
+            padding: 28px 24px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        .ui-modal h2 { margin: 0 0 8px 0; color: var(--h1-color); font-size: 22px; }
+        .ui-modal-subtitle { margin: 0 0 22px 0; font-size: 14px; color: var(--hint-color); line-height: 1.4; }
+        .ui-modal-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 16px;
+        }
+        .ui-option-card {
+            background-color: var(--item-bg);
+            border: 2px solid var(--item-border);
+            border-radius: 12px;
+            padding: 22px 18px;
+            cursor: pointer;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+            font-family: inherit;
+            color: var(--text-color);
+        }
+        .ui-option-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--h1-color);
+            background-color: var(--card-hover-bg);
+            box-shadow: 0 6px 16px var(--item-shadow-hover);
+        }
+        .ui-option-icon { color: var(--h1-color); display: flex; align-items: center; justify-content: center; }
+        .ui-option-title { font-size: 17px; font-weight: bold; margin-top: 2px; }
+        .ui-option-desc { font-size: 13px; color: var(--hint-color); line-height: 1.45; }
 
         .search-result-item {
             margin: 12px 0;
@@ -107,11 +334,7 @@
             transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
             box-shadow: 0 2px 4px var(--item-shadow);
         }
-        
-        .search-result-item:hover {
-            box-shadow: 0 4px 8px var(--item-shadow-hover);
-        }
-
+        .search-result-item:hover { box-shadow: 0 4px 8px var(--item-shadow-hover); }
         .search-result-item.transparent-card {
             background-color: transparent !important;
             border: none !important;
@@ -119,7 +342,6 @@
             padding: 10px 0;
             margin: 0;
         }
-        
         .search-result-path {
             font-size: 13px;
             color: var(--path-color);
@@ -127,7 +349,6 @@
             line-height: 1.4;
             transition: color 0.3s;
         }
-        
         .search-result-header {
             display: flex;
             justify-content: space-between;
@@ -144,7 +365,6 @@
             word-break: break-word;
             overflow-wrap: break-word;
         }
-        
         .action-buttons-container {
             display: flex; 
             gap: 10px; 
@@ -153,7 +373,6 @@
             justify-content: flex-end;
             margin-left: auto;
         }
-
         .search-result-btn {
             padding: 8px 16px;
             background-color: var(--btn-primary-bg);
@@ -169,21 +388,11 @@
             display: inline-block;
             text-align: center;
         }
-        .search-result-btn:hover {
-            background-color: var(--btn-primary-hover);
-        }
-        .btn-copy {
-            background-color: var(--btn-copy-bg);
-        }
-        .btn-copy:hover {
-            background-color: var(--btn-copy-hover);
-        }
-        .btn-green {
-            background-color: var(--btn-green-bg);
-        }
-        .btn-green:hover {
-            background-color: var(--btn-green-hover);
-        }
+        .search-result-btn:hover { background-color: var(--btn-primary-hover); }
+        .btn-copy { background-color: var(--btn-copy-bg); }
+        .btn-copy:hover { background-color: var(--btn-copy-hover); }
+        .btn-green { background-color: var(--btn-green-bg); }
+        .btn-green:hover { background-color: var(--btn-green-hover); }
 
 	@media (max-width: 600px) {
             body {
@@ -193,35 +402,14 @@
             h1 {
                 font-size: 24px;
             }
-            .search-result-header {
-                flex-direction: column;
-                align-items: center;
-                gap: 10px;
-            }
-            .search-result-title {
-                text-align: center;
-                margin-bottom: 0;
-            }
-            .action-buttons-container {
-                flex-direction: column; 
-                width: 100%;
-                margin-left: 0;
-                gap: 10px; 
-            }
-            .favorite-btn {
-                margin: 0 auto; 
-                width: auto;
-                transform: scale(1.2); 
-            }
-            .favorite-btn:hover {
-                transform: scale(1.4);
-            }
-            .search-result-btn {
-                width: 100%; 
-                box-sizing: border-box;
-                padding: 14px; 
-                font-size: 15px;
-            }
+            .wizard-grid { grid-template-columns: 1fr; }
+            .ui-mode-bar { justify-content: center; }
+            .search-result-header { flex-direction: column; align-items: center; gap: 10px; }
+            .search-result-title { text-align: center; margin-bottom: 0; }
+            .action-buttons-container { flex-direction: column; width: 100%; margin-left: 0; gap: 10px; }
+            .favorite-btn { margin: 0 auto; width: auto; transform: scale(1.2); }
+            .favorite-btn:hover { transform: scale(1.4); }
+            .search-result-btn { width: 100%; box-sizing: border-box; padding: 14px; font-size: 15px; }
         }
 
         .hint-text {
@@ -232,13 +420,7 @@
             font-style: italic;
             transition: color 0.3s;
         }
-
-        #search-container {
-            margin-bottom: 20px;
-            position: relative;
-            width: 100%;
-        }
-        
+        #search-container { margin-bottom: 12px; position: relative; width: 100%; }
         #search-input {
             width: 100%;
             padding: 12px;
@@ -250,11 +432,7 @@
             color: var(--text-color);
             transition: border-color 0.3s, background-color 0.3s, color 0.3s;
         }
-        #search-input:focus {
-            border-color: var(--btn-primary-bg);
-            outline: none;
-        }
-        
+        #search-input:focus { border-color: var(--btn-primary-bg); outline: none; }
         #search-input::-webkit-search-cancel-button {
             -webkit-appearance: none;
             appearance: none;
@@ -284,10 +462,7 @@
             background-position: right 12px center;
             background-size: 16px;
         }
-        select:focus {
-            border-color: var(--btn-primary-bg);
-            outline: none;
-        }
+        select:focus { border-color: var(--btn-primary-bg); outline: none; }
         
         .desc {
             margin: 10px 0;
@@ -300,12 +475,7 @@
             line-height: 1.5;
             transition: background-color 0.3s, border-color 0.3s;
         }
-        .desc a {
-            color: var(--link-color);
-            text-decoration: underline;
-            transition: color 0.3s;
-        }
-        
+        .desc a { color: var(--link-color); text-decoration: underline; transition: color 0.3s; }
         .usb-desc-text {
             margin-top: 12px; 
             font-size: 14px; 
@@ -334,11 +504,14 @@
             z-index: 1000;
             font-family: "Segoe UI Emoji", "Apple Color Emoji", NotoColorEmoji, sans-serif;
         }
-	#theme-toggle:hover {
-            background-color: var(--btn-primary-hover);
-            transform: scale(1.05);
-        }
-        @media (max-width: 600px) {
+        #theme-toggle:hover { background-color: var(--btn-primary-hover); transform: scale(1.05); }
+        #no-results { text-align: center; color: var(--hint-color); font-style: italic; margin-top: 20px; display: none; }
+        #favorites-header-container { justify-content: space-between; align-items: center; margin-top: 20px; margin-bottom: 10px; display: none; }
+        .favorites-actions { display: flex; gap: 8px; align-items: center; }
+        .btn-danger-confirm { background-color: #d83b01 !important; color: white !important; border-color: #d83b01 !important; }
+        .step-header { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; margin-bottom: 2px; font-size: 13px; color: var(--path-color); font-weight: 600; }
+        .toolbar-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+	@media (max-width: 600px) {
             #theme-toggle {
                 top: 12px;
                 right: 12px;
@@ -346,113 +519,24 @@
                 height: 42px;
             }
         }
-        
-        #no-results {
-            text-align: center;
-            color: var(--hint-color);
-            font-style: italic;
-            margin-top: 20px;
-            display: none;
-        }
-
-        #favorites-header-container {
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 20px;
-            margin-bottom: 10px;
-            display: none;
-        }
-        .favorites-actions {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-        .btn-danger-confirm {
-            background-color: #d83b01 !important;
-            color: white !important;
-            border-color: #d83b01 !important;
-        }
-        .step-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 12px;
-            margin-bottom: 2px;
-            font-size: 13px;
-            color: var(--path-color);
-            font-weight: 600;
-        }
-        .toolbar-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 6px;
-            flex-wrap: wrap;
-        }
         .toolbar-btn {
             background: none;
             border: 1px solid var(--item-border);
             color: var(--hint-color);
-            padding: 5px 10px;
+            padding: 6px 11px;
             border-radius: 6px;
             cursor: pointer;
             font-size: 13px;
             transition: all 0.2s;
             font-family: inherit;
         }
-        .toolbar-btn:hover {
-            background: var(--item-border);
-            color: var(--text-color);
-        }
-        #search-meta {
-            font-size: 13px;
-            color: var(--path-color);
-            margin-bottom: 10px;
-            display: none;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .manual-copy-box {
-            margin-top: 10px;
-            display: flex;
-            gap: 8px;
-            align-items: center;
-            width: 100%;
-        }
-        .manual-copy-input {
-            flex: 1;
-            padding: 6px 10px;
-            border: 1px solid var(--input-border);
-            border-radius: 6px;
-            background: var(--input-bg);
-            color: var(--text-color);
-            font-size: 13px;
-        }
-        
-        #favorites-header {
-            font-size: 1.2em;
-            font-weight: bold;
-            color: var(--fav-active);
-            margin: 0;
-        }
-
-        #clear-favorites-btn {
-            background: none;
-            border: 1px solid var(--item-border);
-            color: var(--hint-color);
-            padding: 5px 10px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 13px;
-            transition: all 0.3s;
-        }
-        
-        #clear-favorites-btn:hover {
-            background: var(--item-border);
-            color: var(--text-color);
-        }
-
+        .toolbar-btn:hover { background: var(--item-border); color: var(--text-color); }
+        #search-meta { font-size: 13px; color: var(--path-color); margin-bottom: 10px; display: none; justify-content: space-between; align-items: center; }
+        .manual-copy-box { margin-top: 10px; display: flex; gap: 8px; align-items: center; width: 100%; }
+        .manual-copy-input { flex: 1; padding: 6px 10px; border: 1px solid var(--input-border); border-radius: 6px; background: var(--input-bg); color: var(--text-color); font-size: 13px; }
+        #favorites-header { font-size: 1.2em; font-weight: bold; color: var(--fav-active); margin: 0; }
+        #clear-favorites-btn { background: none; border: 1px solid var(--item-border); color: var(--hint-color); padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 13px; transition: all 0.3s; }
+        #clear-favorites-btn:hover { background: var(--item-border); color: var(--text-color); }
         .favorite-btn {
             background: none;
             border: none;
@@ -468,16 +552,115 @@
             justify-content: center;
             flex-shrink: 0;
         }
+        .favorite-btn:hover { transform: scale(1.2); color: var(--fav-hover); }
+        .favorite-btn.active { color: var(--fav-active); }
 
-        .favorite-btn:hover {
-            transform: scale(1.2);
-            color: var(--fav-hover);
+	.wizard-details {
+            margin-top: 10px;
+            border: 1px solid var(--item-border);
+            border-radius: 8px;
+            background-color: var(--bg-color);
+            overflow: hidden;
         }
-
-        .favorite-btn.active {
-            color: var(--fav-active);
+        .wizard-details.top-block {
+            margin: 0 0 14px 0;
+            background-color: var(--item-bg);
         }
-        select:focus-visible, #search-input:focus-visible { outline: 3px solid var(--link-color); outline-offset: 2px; }
+        .wizard-details summary {
+            padding: 9px 13px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--link-color);
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            user-select: none;
+            transition: background-color 0.2s;
+        }
+        .wizard-details summary::-webkit-details-marker { display: none; }
+        .wizard-details summary::before {
+            content: '▸';
+            display: inline-block;
+            font-size: 12px;
+            transition: transform 0.2s ease;
+        }
+        .wizard-details[open] summary::before {
+            transform: rotate(90deg);
+        }
+        .wizard-details summary:hover {
+            background-color: var(--card-hover-bg);
+        }
+        .wizard-details-body {
+            padding: 10px 14px 12px 14px;
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: var(--text-color);
+            border-top: 1px solid var(--usb-desc-border);
+        }
+        .wizard-details-body p { margin: 0 0 8px 0; }
+        .wizard-details-body p:last-child { margin-bottom: 0; }
+        .wizard-details-body ul, .wizard-details-body ol {
+            margin: 6px 0 8px 0;
+            padding-left: 20px;
+        }
+        .wizard-details-body li { margin-bottom: 4px; }
+        .wizard-details-body code {
+            font-family: Consolas, 'Courier New', monospace;
+            font-size: 12.5px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background-color: var(--desc-bg);
+            color: var(--text-color);
+            word-break: break-all;
+        }
+        .wizard-details-body a {
+            color: var(--link-color);
+            text-decoration: underline;
+        }
+        .wizard-details-body table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 8px 0 10px 0;
+            font-size: 13px;
+        }
+        .wizard-details-body th, .wizard-details-body td {
+            border: 1px solid var(--item-border);
+            padding: 6px 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .wizard-details-body th {
+            background-color: var(--desc-bg);
+            font-weight: 600;
+        }
+        .wizard-warn-box {
+            margin-top: 8px;
+            padding: 8px 11px;
+            border-radius: 6px;
+            font-size: 13px;
+            line-height: 1.45;
+            border-left: 3px solid #d83b01;
+            background-color: rgba(216, 59, 1, 0.08);
+            color: var(--text-color);
+        }
+        body.dark-mode .wizard-warn-box {
+            background-color: rgba(255, 140, 90, 0.12);
+            border-left-color: #ff8c5a;
+        }
+        .wizard-badge.warn, .wizard-result-badge.warn {
+            background-color: rgba(216, 59, 1, 0.12);
+            color: #b53000;
+        }
+        body.dark-mode .wizard-badge.warn, body.dark-mode .wizard-result-badge.warn {
+            background-color: rgba(255, 140, 90, 0.18);
+            color: #ffb08a;
+        }
+        select:focus-visible, #search-input:focus-visible, .ui-mode-btn:focus-visible, .wizard-card:focus-visible, .ui-option-card:focus-visible, .wizard-details summary:focus-visible {
+            outline: 3px solid var(--link-color);
+            outline-offset: 2px;
+        }
         html { color-scheme: light; }
         html:has(body.dark-mode) { color-scheme: dark; }
         @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -496,6 +679,35 @@
             } catch (e) {}
         })();
     </script>
+
+    <div id="ui-choice-modal" class="ui-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="ui-modal-title">
+        <div class="ui-modal">
+            <h2 id="ui-modal-title">Какой интерфейс предпочитаете?</h2>
+            <p class="ui-modal-subtitle">Вы всегда сможете переключить режим отображения в один клик прямо под строкой поиска.</p>
+            <div class="ui-modal-options">
+                <button type="button" class="ui-option-card" data-choose-ui="wizard">
+                    <span class="wizard-badge">Для большинства</span>
+                    <div class="ui-option-icon">
+                        <svg viewBox="0 0 24 24" width="42" height="42" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-2h2zm2.07-7.75-.9.92C13.45 10.9 13 11.5 13 13h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41a2 2 0 0 0-4 0H8a4 4 0 0 1 8 0c0 .88-.36 1.68-.93 2.25z"/>
+                        </svg>
+                    </div>
+                    <div class="ui-option-title">Упрощённый (Помощник)</div>
+                    <div class="ui-option-desc">Никаких сложных списков и терминов. Ответьте на 1–2 простых вопроса в карточках и сразу получите лучший вариант.</div>
+                </button>
+                <button type="button" class="ui-option-card" data-choose-ui="classic">
+                    <span class="wizard-badge neutral">Для опытных</span>
+                    <div class="ui-option-icon">
+                        <svg viewBox="0 0 24 24" width="42" height="42" fill="currentColor" aria-hidden="true">
+                            <path d="M3 5h18v3H3V5zm0 5.5h18v3H3v-3zM3 16h18v3H3v-3z"/>
+                        </svg>
+                    </div>
+                    <div class="ui-option-title">Продвинутый (Списки)</div>
+                    <div class="ui-option-desc">Ручной выбор по всем параметрам: MSDN, UUP dump, rgadguard, LTSC, Server и конкретные версии сборок.</div>
+                </button>
+            </div>
+        </div>
+    </div>
 
     <header>
         <h1>Windows & Office Selector by DarkTemplar9530</h1>
@@ -530,6 +742,17 @@
         <div id="search-container">
             <input type="search" id="search-input" aria-label="Поиск по программам" placeholder="Поиск (например: Windows 10, Office 2016)..." maxlength="50">
         </div>
+
+        <div class="ui-mode-bar">
+            <div class="ui-mode-switch" role="group" aria-label="Выбор вида интерфейса">
+                <button type="button" class="ui-mode-btn" id="btn-mode-wizard" title="Пошаговый помощник с простыми вопросами">
+                    ✨ Упрощённый (Помощник)
+                </button>
+                <button type="button" class="ui-mode-btn" id="btn-mode-classic" title="Полное дерево выпадающих списков для опытных пользователей">
+                    ⚙️ Продвинутый (Все списки)
+                </button>
+            </div>
+        </div>
     </header>
 
     <main>
@@ -544,9 +767,10 @@
 
         <div id="selection-toolbar" class="toolbar-row" style="display: none;">
             <span id="selection-breadcrumbs" class="search-result-path" style="margin-bottom: 0;"></span>
-            <div style="display: flex; gap: 8px;">
-                <button type="button" id="share-selection-btn" class="toolbar-btn" title="Скопировать прямую ссылку на выбранный раздел">🔗 Поделиться разделом</button>
-                <button type="button" id="reset-selection-btn" class="toolbar-btn" title="Сбросить выбранные списки в начало">↺ Сбросить выбор</button>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" id="back-selection-btn" class="toolbar-btn" style="display: none;" title="Вернуться на предыдущий вопрос">← Назад</button>
+                <button type="button" id="share-selection-btn" class="toolbar-btn" title="Скопировать прямую ссылку на выбранный раздел">🔗 Поделиться</button>
+                <button type="button" id="reset-selection-btn" class="toolbar-btn" title="Сбросить выбор в начало">↺ В начало</button>
             </div>
         </div>
 
@@ -1231,7 +1455,7 @@
                                 "Windows Server 2012 UP1 [64-bit] [Русский]": "https://disk.yandex.ru/d/WHNmCfD8lXDwkg"
                             },
                             "R2 UP3": {
-                                "Windows Server 2012 R2 UP3 [64-bit] [Русский & English]": "https://disk.yandex.ru/d/bT_RQulXcilqQg"
+                                "Windows Server 2012 R2 UP3 [64-bit] [Русский]": "https://disk.yandex.ru/d/bT_RQulXcilqQg"
                             }
                         },
                         "Server 2016": {
@@ -1279,11 +1503,7 @@
                 }
             },
             "Office": {
-                "Ratiborus с автообновлениями (Рекомендуется)": {
-                    "Office Installer+ (Обновляемая)": "https://disk.yandex.ru/d/blcb37yzdscGcw",
-                    "Office 2013-2024 C2R Install (Устаревшая)": "https://disk.yandex.ru/d/Oo6BhK_U6zh7uQ"
-                },
-                "Office by rgadguard (08.12.2026)": {
+                "Office by rgadguard (08.12.2026) (Рекомендуется)": {
                     "2007 SP3": {
                         "Office 2007 SP3 [32-bit] [Русский & English]": "https://disk.yandex.ru/d/r3YfZ0VswC4c_w"
                     },
@@ -1303,24 +1523,39 @@
                             "Office 2013 SP1 [64-bit] [Русский & English]": "https://disk.yandex.ru/d/LbudVX4yX94oUA"
                         }
                     },
-                    "2016 Volume": {
-                        "32-bit": {
-                            "Office 2016 [32-bit] [Русский & English]": "https://disk.yandex.ru/d/MBaVhUjnYNsvPQ"
-                        },
-                        "64-bit": {
-                            "Office 2016 [64-bit] [Русский & English]": "https://disk.yandex.ru/d/BI-D1AdZb7uhrA"
-                        }
-                    },
                     "2016-2024": {
-                        "Retail Channel": {
-                            "Office 2016-2024 Retail [Русский & English]": "https://disk.yandex.ru/d/M5UAFAOSb-qAqw"
-                        },
-                        "Volume Channel": {
-                            "Office 2016-2024 Volume [Русский & English]": "https://disk.yandex.ru/d/UN89Le1Edmc32A"
-                        }
+                        "2016 Volume": {
+                            "32-bit": {
+				"Office 2016 [32-bit] [Русский & English]": "https://disk.yandex.ru/d/MBaVhUjnYNsvPQ"
+                            },
+                            "64-bit": {
+                            	"Office 2016 [64-bit] [Русский & English]": "https://disk.yandex.ru/d/BI-D1AdZb7uhrA"
+                            }
+                      	},
+			"2016-2019 (для Windows 7)": {
+                            "Office 2016-2019 Retail (для Windows 7) [Русский & English]": "https://disk.yandex.ru/d/d_i5-5KQP1CUYg"
+                    	},
+                    	"2016-2019 (для Windows 8)": {
+                            "Office 2016-2019 Retail (для Windows 8) [Русский & English]": "https://disk.yandex.ru/d/cGqmnkJEcNGbJQ"
+                    	},
+                    	"2016-2021 (для Windows 8.1)": {
+                            "Office 2016-2021 Retail (для Windows 8.1) [Русский & English]": "https://disk.yandex.ru/d/yalDZ_OFRcJFkw"
+                    	},
+                    	"2016-2024, 365 (для Windows 10 и 11)": {
+                            "Retail Channel": {
+				"Office 2016-2024, 365 Retail [Русский & English]": "https://disk.yandex.ru/d/M5UAFAOSb-qAqw"
+                            },
+                            "Volume Channel": {
+				"Office 2016-2024, 365 Volume [Русский & English]": "https://disk.yandex.ru/d/UN89Le1Edmc32A"
+                            }
+                    	}
                     }
                 },
-                "Office for macOS (01.12.2026)": {
+                "Ratiborus (удаление Office и онлайн-установка)": {
+                    "Office Installer+ (Обновляемая)": "https://disk.yandex.ru/d/blcb37yzdscGcw",
+                    "Office 2013-2024 C2R Install (Устаревшая)": "https://disk.yandex.ru/d/Oo6BhK_U6zh7uQ"
+                },
+                "Office for macOS (16.12.2026)": {
                     "Активация": "https://disk.yandex.ru/d/qznWmsvCLz7w0Q",
                     "Скачать / обновить": {
                         "Microsoft 365 and Office": "https://disk.yandex.ru/d/EfiDk_ZxGe_N2g",
@@ -1364,8 +1599,6 @@
                     "Android": "https://disk.yandex.ru/d/S9TSOY0MwqU4Pg",
                     "Windows": "https://disk.yandex.ru/d/T4fSiXDLQGagfg"
                 },
-                "Реанимировать Discord": "https://disk.yandex.ru/i/rvUGm_SmiCzfwA",
-                "Доступ к ИИ без VPN и смены локации": "https://xbox-dns.ru/#setup",
                 "Получить доступ ко всей папке VPN + Proxy": "https://disk.yandex.ru/d/4F9qG7sMx1PZPQ"
             },
             "Содержимое папки Windows & Office": "https://disk.yandex.ru/d/F8wP3MGbPxX8zw"
@@ -1386,6 +1619,7 @@
         function stripDates(s) { return s.replace(/\s*\(\d{2}\.\d{2}\.\d{4}\)/g, ''); }
         function stripParentHints(segment) {
             return stripDates(segment)
+                .replace(/^\s*20\d\d-20\d\d\s*$/g, '')
                 .replace(/\s*\(VPN,\s*Proxy,\s*zapret\)/gi, '')
                 .replace(/\s*\+\s*tiny11builder\s*&\s*nano11builder/gi, '');
         }
@@ -1403,8 +1637,8 @@
         "Windows by NTDEV": "Облегчённые сборки, не имеющие никакого отношения к оригинальным. Также добавлены скрипты от этого же разработчика для самостоятельного создания своей урезанной сборки. Поддерживается любой язык образа, версия (Build), а также любая архитектура. Добавлены исключительно ради тестирования и веселья (ну, кому как). Ни в коем случае не устанавливать в качестве основной системы!",
         "Запись образа Windows на USB-накопитель": "Различные инструменты для записи ISO-образов Windows на USB-накопитель. Вы можете выбрать любой из имеющихся инструментов для дальнейшей работы. Представлено несколько вариантов, однако это не обязывает вас скачивать их все – это просто список на выбор. Rufus – самая простая программа в использовании, рекомендуется для разовой записи одного образа. Flashr – нужна, если вы не хотите заморачиваться с выбором между MBR, GPT и не понимаете, что это. Ventoy – позволяет хранить на USB-накопителе сразу несколько различных образов, подойдёт для мультизагрузочных носителей. FlashBoot Pro – подойдёт в случае, если у вас возникают проблемы с отсутствующими драйверами при установке Windows 7.",
         "Чистая установка Windows": "1) Зачем это нужно? \"autounattend.xml\" или \"Файл ответов\" позволяет устанавливать Windows в полуавтоматическом режиме, практически без вмешательства со стороны пользователя. Здесь представлены уже настроенные файлы для каждой из архитектур. Подробнее ознакомиться с настройками можно, перейдя по ссылке: <a href='https://schneegans.de/windows/unattend-generator' target='_blank' rel='noopener noreferrer'>schneegans.de</a><br>1. Скачайте с ЯД готовый файл ответов для нужной архитектуры;<br>2. Перейдите по ссылке выше на сайт для генерации файлов ответов;<br>3. Найдите блок \"Import a file generated by this service\";<br>4. Нажмите на \"Выберите файл\";<br>5. Выберите скачанный файл;<br>6. Нажмите в том же блоке \"Import file\"<br>После этого вы увидите все применённые мной настройки, а также включённые скрипты, находящиеся внизу страницы. Чтобы понять, что означают включённые скрипты, перейдите по этой ссылке: <a href='https://schneegans.de/windows/unattend-generator/samples' target='_blank' rel='noopener noreferrer'>samples</a><br><br>2) Что с этим делать? Скачайте оригинальный образ Windows от Microsoft и выполните следующие действия:<br>1. Запишите образ Windows на USB-накопитель.<br>2. Скопируйте файл \"autounattend.xml\" в корневую папку USB-накопителя, содержащего файлы установки Windows, и подключите его к компьютеру (файл \"autounattend.xml\" будет находиться в той же папке, что и файл setup.exe).<br>3. Загрузитесь с USB-накопителя, как обычно, чтобы начать установку.",
-        "Ratiborus": "Утилиты для автоматической загрузки, установки и активации Office. Позволяют гибко настроить компоненты (Word, Excel и т.д.) и редакцию перед установкой. У вас будет выбор между Volume и Retail версиями. В чём разница?<br><b>Volume</b> – для корпораций. Только обновления безопасности, без новых функций.<br><b>Retail</b> – для частных лиц и малого бизнеса. Включает в себя и обновления безопасности, и новые функции.",
-        "Office by rgadguard": "Готовые iso образы Office с интегрированными последними обновлениями. За основу брались оригинальные MSDN образы. У вас будет выбор между Volume и Retail версиями. В чём разница?<br><b>Volume</b> – для корпораций. Только обновления безопасности, без новых функций.<br><b>Retail</b> – для частных лиц и малого бизнеса. Включает в себя и обновления безопасности, и новые функции.",
+        "Ratiborus": "Утилиты для полного удаления старого Office (с очисткой хвостов и старых лицензий) и онлайн-установки. Лучший инструмент, чтобы почистить систему перед установкой нового образа. Для онлайн-загрузки дистрибутива из России может потребоваться VPN. <br>В чём разница между Retail и Volume?<br><b>Retail</b> – для частных лиц и малого бизнеса (рекомендуется). Включает и обновления безопасности, и новые функции.<br><b>Volume</b> – для корпораций. Только обновления безопасности, без новых функций.",
+        "Office by rgadguard": "Готовые офлайн ISO-образы Office с интегрированными последними обновлениями (устанавливаются без интернета и VPN). За основу брались оригинальные MSDN-образы. В версиях 2016–2019 / 2016–2021 / 2016–2024, 365 есть удобный установщик с выбором редакции и компонентов; в классических образах (2007–2016 Volume) запускайте SetupProcced.exe от имени администратора и выбирайте нужные программы через кнопку «Настройка». <br>В чём разница между Retail и Volume?<br><b>Retail</b> – для частных лиц и малого бизнеса (рекомендуется). Включает и обновления безопасности, и новые функции.<br><b>Volume</b> – для корпораций. Только обновления безопасности, без новых функций.",
         "Office for macOS": "Обновления выходят каждый вторник. Рекомендуется ставить Office на чистую систему, во избежание возможных проблем. <br>Инструкция по правильной установке: <br>1. Выберите \"Microsoft_365_and_Office_16..._Installer.pkg\", если хотите установить Office со всеми приложениями сразу или выберите и установите интересующие компоненты отдельно. Важно! По окончании процесса установки не открывайте приложения Office до момента активации! Если ранее когда-либо открывали приложения Office на macOS, скачайте и запустите инструмент \"Microsoft_Office_Reset_2.0.0.pkg\" из папки \"Активация\" (чтобы в неё попасть выберите на сайте соответствующий пункт и нажмите \"Скачать / Перейти\") и очистите лицензии. <br>2. Теперь скачайте и запустите \"Microsoft_Office_LTSC_2024_VL_Serializer.pkg\" из папки \"Активация\". Ваш офис должен быть активирован. <br><b>Если</b> активация не работает, то: <br>1) Удалите все приложения Office. <br>2) Очистите всё с помощью \"Microsoft_Office_Reset_2.0.0.pkg\". <br>3) Переустановите Office и проделайте описанные выше шаги по активации. <br><b>Примечание</b>: <br>Данный метод активации идентичен официальному процессу от Microsoft для платных подписчиков. Не используются сторонние взломщики. Хотя активация работает для большинства пользователей, некоторые ошибки могут возникать из-за проблем с macOS, а не из-за самих шагов активации."
         };
         const bitnessDesc = "Разрядность или Архитектура операционной системы. Устанавливать ARM64 – только при наличии процессора на архитектуре ARM, например, от Apple или Qualcomm. 32-bit – если ОЗУ < 4 ГБ.";
@@ -1432,6 +1666,1314 @@
         };
         generateIndex(data, []);
 
+	function getSubNode(obj, matchStr) {
+            if (!obj || typeof obj !== 'object') return null;
+            const keys = Object.keys(obj);
+            const foundKey =
+                keys.find(k => k === matchStr) ||
+                keys.find(k => k.startsWith(matchStr)) ||
+                keys.find(k => k.includes(matchStr));
+            return foundKey ? { key: foundKey, val: obj[foundKey] } : null;
+        }
+        function getLatestWin7Pack() {
+            const up7 = getSubNode(getSubNode(data['Windows'], 'Оригинальные образы Windows')?.val, 'Windows 7 SP1 + UpdatePack7R2')?.val;
+            if (!up7) return '26.1.15';
+            const vers = Object.keys(up7);
+            return vers[vers.length - 1] || '26.1.15';
+        }
+        function pickFromData(...steps) {
+            let cur = data;
+            const realPath = [];
+            for (const s of steps) {
+                const res = getSubNode(cur, s);
+                if (!res) return null;
+                realPath.push(res.key);
+                cur = res.val;
+            }
+            if (typeof cur === 'string') {
+                return { title: realPath[realPath.length - 1], url: cur, path: realPath.slice(0, -1).join(' ➔ ') };
+            }
+            if (typeof cur === 'object' && cur !== null) {
+                const firstKey = Object.keys(cur)[0];
+                if (firstKey && typeof cur[firstKey] === 'string') {
+                    return { title: firstKey, url: cur[firstKey], path: realPath.join(' ➔ ') };
+                }
+            }
+            return null;
+        }
+        function getLatestWin11Ver(sourcePrefix) {
+            const w11 = getSubNode(getSubNode(data['Windows'], sourcePrefix)?.val, 'Windows 11')?.val;
+            if (!w11) return '26H2';
+            const vers = Object.keys(w11).filter(k => /^\d{2}H\d$/.test(k));
+            return vers[vers.length - 1] || '26H2';
+        }
+
+	const NOTE_UUP = "Оригинальный образ, собранный из официальных файлов с серверов обновления Windows. Включает самые свежие и внеплановые патчи, которых может ещё не быть в образе MSDN, а также расширенный список редакций.";
+        const NOTE_MSDN = "Официальный оригинальный образ напрямую от Microsoft без каких-либо изменений и модификаций.";
+        const NOTE_RG = "Сборка на основе оригинального образа MSDN с интегрированными последними обновлениями. Без косметических изменений и вырезаний, система не была в режиме аудита.";
+        const NOTE_UP7 = "Оригинальный образ Windows 7 SP1 MSDN с интегрированным пакетом обновлений UpdatePack7R2 (включает все редакции и актуальные обновления).";
+        const WARN_NO_UNATTEND = "⚠️ Не совместим с файлом автоустановки (autounattend.xml).";
+
+        const DETAIL_UUP = sourceDescs["Windows by UUP dump"];
+        const DETAIL_MSDN = sourceDescs["Оригинальные образы Windows"];
+        const DETAIL_RG = sourceDescs["Windows by rgadguard"];
+	const NOTE_OFFICE_RG_C2R = "Готовый офлайн ISO-образ Office от rgadguard на базе оригиналов MSDN (ставится без интернета и VPN). Включает обе разрядности (x86 и x64) и удобный установщик с выбором версии, языка и нужных программ.";
+        const NOTE_OFFICE_RG_MSI = "Готовый офлайн MSI-образ Office от rgadguard на базе оригиналов MSDN с интегрированными последними обновлениями (ставится без интернета и VPN).";
+        const NOTE_OFFICE_RAT = "Утилита для полного удаления старого Office и чистки хвостов перед установкой. Также поддерживает онлайн-установку Office (в России может потребоваться VPN).";
+
+        const DETAIL_OFFICE_RG = sourceDescs["Office by rgadguard"];
+        const DETAIL_OFFICE_RAT = sourceDescs["Ratiborus"];
+
+        const VERIFY_ISO_DETAIL = {
+            title: "Как проверить подлинность ISO-образа (SHA-256)",
+            html: `<p>Вы можете убедиться, что образ подлинный и скачался без повреждений, сверив его контрольную сумму <b>SHA-256</b>.</p>
+            <p><b>Способ 1 — через встроенный PowerShell (без установки программ):</b></p>
+            <ol>
+                <li>Откройте <b>PowerShell</b> через поиск Windows.</li>
+                <li>Введите <code>Get-FileHash</code>, поставьте <b>пробел</b>, перетащите скачанный <code>.iso</code> файл прямо в окно PowerShell и нажмите <b>Enter</b>.</li>
+                <li>Через несколько секунд в поле <b>Hash</b> появится строка SHA-256.</li>
+            </ol>
+            <p><b>Способ 2 — через 7-Zip:</b> нажмите правой кнопкой по <code>.iso</code> → <b>7-Zip</b> → <b>CRC SHA</b> → <b>SHA-256</b>.</p>
+            <p><b>Где сверить полученную хэш-сумму:</b></p>
+            <ul>
+                <li><a href="https://msdn.rg-adguard.net" target="_blank" rel="noopener noreferrer">msdn.rg-adguard.net</a></li>
+                <li><a href="https://files.rg-adguard.net/search" target="_blank" rel="noopener noreferrer">files.rg-adguard.net/search</a></li>
+                <li><a href="https://sha1.rg-adguard.net" target="_blank" rel="noopener noreferrer">sha1.rg-adguard.net</a></li>
+                <li><a href="https://awuctl.github.io/mvs" target="_blank" rel="noopener noreferrer">awuctl.github.io/mvs</a></li>
+            </ul>`
+        };
+
+        const LTSC11_MYTHS_DETAIL = {
+            title: "Стоит ли ставить LTSC? (плюсы, минусы и разбор популярных мифов)",
+            html: `<p><b>Коротко:</b> если вы сомневаетесь — <b>не выбирайте LTSC</b>, лучше установите обычную Windows 11 (Home / Pro) с файлом автоустановки <code>autounattend.xml</code>.</p>
+            <p><b>Плюсы LTSC:</b></p>
+            <ul>
+                <li>Нет ежегодных крупных обновлений функций (система остаётся стабильной на базе 24H2).</li>
+                <li>Нет предустановленных приложений из Microsoft Store.</li>
+                <li>Длительная поддержка безопасности: 5 лет для LTSC (до 2029) и 10 лет для IoT LTSC (до 2034).</li>
+            </ul>
+            <p><b>Минусы LTSC:</b></p>
+            <ul>
+                <li>Вы не получите новых функций из обычного канала Windows 11 (26H2 и выше).</li>
+                <li>Игры, программы и драйверы для нового железа ориентированы на обычную Windows и со временем могут прекратить поддержку старой базы LTSC.</li>
+                <li>Нет Microsoft Store и Xbox App из коробки (часть игр их требует — при необходимости Store можно вернуть командой <code>wsreset -i</code> в PowerShell от администратора).</li>
+            </ul>
+            <p><b>Популярные мифы:</b></p>
+            <ul>
+                <li><i>«LTSC заметно быстрее обычной Windows»</i> — <b>нет</b>. Быстродействие в играх и программах одинаковое; чуть меньший расход ОЗУ связан лишь с отсутствием фоновых UWP-приложений, чего легко добиться и в обычной Windows 11.</li>
+                <li><i>«В LTSC вырезана телеметрия»</i> — <b>нет</b>. Настройки телеметрии точно такие же, как в обычной Windows Enterprise.</li>
+            </ul>`
+        };
+
+        const LTSC11_IOT_DETAIL = {
+            title: "Чем отличается IoT LTSC 2024 и как получить её на русском языке?",
+            html: `<p>По файлам системы <b>Enterprise LTSC 2024</b> и <b>IoT Enterprise LTSC 2024</b> идентичны — отличаются лицензия, срок поддержки и требования к железу:</p>
+            <table>
+                <thead><tr><th>Параметр</th><th>Enterprise LTSC 2024</th><th>IoT Enterprise LTSC 2024</th></tr></thead>
+                <tbody>
+                    <tr><td>TPM / Secure Boot / UEFI / 4 ГБ ОЗУ</td><td>Требуются</td><td><b>Не требуются</b> (нужен CPU с SSE4.2 и POPCNT)</td></tr>
+                    <tr><td>Срок поддержки</td><td>5 лет (до 2029)</td><td><b>10 лет (до 2034)</b></td></tr>
+                    <tr><td>Автошифрование (BitLocker)</td><td>Включено</td><td><b>Отключено</b></td></tr>
+                    <tr><td>Зарезервированное хранилище</td><td>Включено</td><td><b>Отключено</b></td></tr>
+                </tbody>
+            </table>
+            <p><b>Как получить IoT LTSC 2024 на русском языке?</b><br>Официальный образ IoT LTSC выходит только на английском, но русский язык легко сохранить:</p>
+            <ol>
+                <li>Установите обычный <b>русский образ Windows 11 Enterprise LTSC 2024</b> (первая карточка выше).</li>
+                <li>После установки откройте <b>Параметры → Система → Активация → Изменить ключ продукта</b> и введите стандартный ключ смены редакции IoT LTSC 2024:<br><code>KBN8V-HFGQ4-MGXVD-347P6-PDQGT</code><br><i>(Это универсальный ключ Microsoft только для переключения редакции — он не активирует Windows.)</i></li>
+                <li>После перезагрузки система станет <b>IoT Enterprise LTSC 2024</b>, а русский язык полностью сохранится.</li>
+            </ol>
+            <p><b>Как вернуть Microsoft Store:</b> откройте PowerShell от имени администратора и выполните <code>wsreset -i</code> (при наличии интернета Store установится за пару минут).</p>`
+        };
+
+const WIN10_EOL_DETAIL = {
+            title: "Поддержка Windows 10 закончилась — как получать расширенные обновления безопасности (ESU)?",
+            html: `<p>Базовая поддержка обычных редакций Windows 10 (Home / Pro) завершилась <b>14 октября 2025 года</b>, но получать обновления безопасности по-прежнему можно. Для этого нужно:</p>
+            <ol>
+                <li>Нажать на клавиатуре клавишу с изображением «Windows».</li>
+                <li>Ввести PowerShell.</li>
+                <li>Запустить программу от имени Администратора.</li>
+                <li>Скопировать и вставить приведённый ниже код, затем нажать клавишу Enter:</li>
+                <li><b>irm https://get.activated.win | iex</b></li>
+                <li>Выбрать пункт <b>«[3] TSforge – Windows / Office / ESU»</b>.</li>
+                <li>Выбрать – <b>«[2] Activate – ESU»</b>.</li>
+                <li>Дождаться надписи <b>«Press any key to go back»</b> или <b>«Нажмите любую клавишу, чтобы вернуться назад»</b>.</li>
+                <li>Закрыть все окна программы и перезагрузить (не включить и выключить, а именно перезагрузить) компьютер / ноутбук.</li>
+            <p>Всё, активация расширенных обновлений безопасности успешна, теперь Windows 10 будет получать обновления безопасности до 2028-го года!</p>
+            </ol>`
+        };
+
+        const LTSC10_MYTHS_DETAIL = {
+            title: "Стоит ли ставить Windows 10 LTSC? (плюсы, минусы и популярные мифы)",
+            html: `<p><b>Коротко:</b> если вы сомневаетесь — выбирайте обычную <b>Windows 10 22H2</b> (Home / Pro) с файлом автоустановки <code>autounattend.xml</code>. LTSC 2021 стоит выбирать осознанно, прежде всего ради долгой поддержки безопасности (до 2032 года для IoT).</p>
+            <p><b>Плюсы LTSC 2021:</b></p>
+            <ul>
+                <li>Нет предустановленных приложений из Microsoft Store.</li>
+                <li>Долгая поддержка безопасности: 5 лет для обычной LTSC (до 12 января 2027) и 10 лет для IoT LTSC (до 13 января 2032).</li>
+            </ul>
+            <p><b>Минусы LTSC 2021:</b></p>
+            <ul>
+                <li>База системы — версия 21H2; со временем новые игры, браузеры и программы могут потребовать более свежую ОС.</li>
+                <li>Нет Microsoft Store и Xbox App из коробки (часть игр их требует — при необходимости Store можно установить командой <code>wsreset -i</code> в PowerShell от администратора; ошибку про <code>cliprenew.exe</code> можно безопасно игнорировать).</li>
+            </ul>
+            <p><b>Популярные мифы:</b></p>
+            <ul>
+                <li><i>«LTSC заметно быстрее обычной Windows 10»</i> — <b>нет</b>. Быстродействие в играх и программах одинаковое; чуть меньший расход ОЗУ связан лишь с отсутствием фоновых UWP-приложений.</li>
+                <li><i>«В LTSC нет телеметрии»</i> — <b>нет</b>. Настройки телеметрии точно такие же, как в обычной Windows Enterprise.</li>
+                <li><i>«IoT LTSC 2021 — единственный способ получать обновления после октября 2025»</i> — <b>нет</b>, для обычной Windows 10 существует программа ESU.</li>
+            </ul>`
+        };
+
+        const LTSC10_IOT_DETAIL = {
+            title: "Чем отличается IoT LTSC 2021 и как получить её на русском языке?",
+            html: `<p>По файлам системы <b>Enterprise LTSC 2021</b> и <b>IoT Enterprise LTSC 2021</b> идентичны — отличаются лицензия, срок поддержки и пара системных опций:</p>
+            <table>
+                <thead><tr><th>Параметр</th><th>Enterprise LTSC 2021</th><th>IoT Enterprise LTSC 2021</th></tr></thead>
+                <tbody>
+                    <tr><td>Срок поддержки</td><td>5 лет (до 12.01.2027)</td><td><b>10 лет (до 13.01.2032)</b></td></tr>
+                    <tr><td>Зарезервированное хранилище</td><td>Включено</td><td><b>Отключено</b></td></tr>
+                </tbody>
+            </table>
+            <p><b>Как получить IoT LTSC 2021 на русском языке?</b><br>Официальный образ IoT LTSC выходит только на английском, но русский язык легко сохранить:</p>
+            <ol>
+                <li>Установите обычный <b>русский образ Windows 10 Enterprise LTSC 2021</b> (первая карточка выше).</li>
+                <li>После установки откройте <b>Параметры → Обновление и безопасность → Активация → Изменить ключ продукта</b> и введите стандартный ключ смены редакции IoT LTSC 2021:<br><code>QPM6N-7J2WJ-P88HH-P3YRH-YY74H</code><br><i>(Это универсальный ключ Microsoft только для переключения редакции — он не активирует Windows.)</i></li>
+                <li>После перезагрузки редакция сменится на <b>IoT Enterprise LTSC 2021</b>, а русский язык полностью сохранится.</li>
+            </ol>
+            <p><b>Как вернуть Microsoft Store:</b> откройте PowerShell от имени администратора и выполните <code>wsreset -i</code> (возможную ошибку <code>cliprenew.exe</code> можно смело игнорировать).</p>`
+        };
+	const WIN81_EMB_DETAIL = {
+            title: "Что такое Windows 8.1 Embedded Industry и чем отличаются Pro и IndustryE?",
+            html: `<p><b>Windows 8.1 Embedded Industry</b> — предшественник современных редакций <b>Windows 10/11 IoT LTSC</b>. Создавалась для терминалов и рабочего оборудования, но отлично подходит для старых и слабых ПК:</p>
+            <ul>
+                <li>Почти нет предустановленных Metro-приложений и лишних фоновых служб.</li>
+                <li><b>Embedded Industry Pro</b> — основана на редакции Windows 8.1 Pro (достаточно для большинства домашних и рабочих задач).</li>
+                <li><b>Embedded IndustryE (Enterprise)</b> — основана на корпоративной Windows 8.1 Enterprise (добавлены корпоративные функции вроде AppLocker и Windows To Go).</li>
+            </ul>`
+        };
+	const OFFICE_WIN10_INSTALL_DETAIL = {
+            title: "Пошаговая инструкция: как правильно установить или переустановить Office",
+            html: `<p><b>Шаг 1. Полное удаление старого Office (если он уже был установлен):</b><br>Если пропустить этот шаг, после установки новой версии в системе могут остаться старые лицензии и отображаться прежняя версия Office.</p>
+            <ol>
+                <li>Скачайте и распакуйте архив <b>Office Installer+</b> (карточка ниже), затем запустите <code>Office Installer+.exe</code> от имени администратора.</li>
+                <li>Перейдите на вкладку <b>«Удаление Office»</b>.</li>
+                <li>Нажмите <b>«Удалить»</b>, а затем <b>«Принудительное удаление»</b> (при желании можно также нажать «Удалить телеметрию»).</li>
+                <li>Обязательно <b>перезагрузите компьютер</b> (именно «Перезагрузка», а не выключение).</li>
+            </ol>
+            <p><b>Шаг 2. Установка нового Office (офлайн, без VPN):</b></p>
+            <ol>
+                <li>Подключите скачанный образ <b>Office Retail</b> от rgadguard (двойной клик по файлу <code>.iso</code> в Проводнике) или распакуйте его архиватором.</li>
+                <li>Запустите <code>setup.exe</code> от имени администратора.</li>
+                <li>Выберите версию (<b>Select Product</b>, например Microsoft Office 2024 или Microsoft 365), редакцию (<b>Select Version</b>), разрядность (<b>x64</b> для 64-битной Windows), язык (<b>ru-ru</b>) и отметьте галочками только нужные компоненты (например, <b>Word, Excel, PowerPoint</b>).</li>
+                <li>Нажмите <b>«Start Installation»</b> и дождитесь окончания установки.</li>
+            </ol>
+            <p><b>Шаг 3. Первый запуск программ:</b></p>
+            <ol>
+                <li>Запустите каждый установленный компонент (Word, Excel, PowerPoint и т.д.) через меню «Пуск» или через ПКМ на рабочем столе → «Создать».</li>
+                <li>При первом запуске приложения зарегистрируют все компоненты в системе.</li>
+            </ol>`
+        };
+
+        const OFFICE_RETAIL_VOL_DETAIL = {
+            title: "В чём разница между Retail и Volume?",
+            html: `<p><b>Retail (рекомендуется)</b> — для частных лиц и малого бизнеса. Включает в себя и обновления безопасности, и новые функции.</p>
+            <p><b>Volume</b> — корпоративный канал. Получает только обновления безопасности, без новых функций.</p>`
+        };
+
+        const OFFICE_MSI_INSTALL_DETAIL = {
+            title: "Как установить образ и выбрать только нужные программы (SetupProcced.exe)",
+            html: `<ol>
+                <li>Подключите скачанный <code>.iso</code> образ (или распакуйте архиватором) и запустите <b><code>SetupProcced.exe</code></b> от имени администратора.<br><i>(Он сам запустит <code>setup.exe</code>, а после завершения установки автоматически выполнит <code>PatcherOffice.exe</code>, чтобы Windows Update корректно видел уже интегрированные обновления.)</i></li>
+                <li>В окне выбора продукта выберите нужный пакет — например, <b>Microsoft Office Professional Plus</b> или <b>Standard</b> (либо отдельный продукт) и нажмите <b>Continue</b>.</li>
+                <li>Чтобы установить не весь пакет, а <b>только нужные программы</b> (например, Word, Excel и PowerPoint), вместо «Установить сейчас» нажмите кнопку <b>«Настройка» (Customize)</b> → на вкладке <b>«Параметры установки»</b> выберите <b>«Компонент недоступен»</b> для всего лишнего.</li>
+            </ol>`
+        };
+
+        const OFFICE_MAC_DETAIL = {
+            title: "Подробная инструкция по правильной установке и активации на macOS",
+            html: sourceDescs["Office for macOS"]
+        };
+	const CLEAN_INSTALL_DETAIL = {
+            title: "Подробная инструкция и просмотр настроек (schneegans.de)",
+            html: sourceDescs["Чистая установка Windows"]
+        };
+
+        const USB_TOOLS_DETAIL = {
+            title: "Какую программу выбрать? (Rufus, Ventoy, Flashr, FlashBoot Pro)",
+            html: `<p>Скачивать все программы из папки не нужно — достаточно выбрать одну подходящую:</p>
+            <ul>
+                <li><b>Rufus</b> — самая простая и популярная утилита, рекомендуется для разовой записи одного ISO-образа.</li>
+                <li><b>Flashr</b> — подойдёт, если не хочется разбираться с выбором между MBR и GPT.</li>
+                <li><b>Ventoy</b> — позволяет один раз подготовить флешку и просто копировать на неё сразу несколько разных ISO-образов (мультизагрузочная флешка).</li>
+                <li><b>FlashBoot Pro</b> — выручит при установке Windows 7, если установщик не видит флешку или просит драйверы USB 3.0.</li>
+            </ul>`
+        };
+        function getWizardTree() {
+            const latestRg11 = getLatestWin11Ver('Windows by rgadguard');
+            const latestMsdn11 = getLatestWin11Ver('Оригинальные образы Windows');
+            const latestUup11 = getLatestWin11Ver('Windows by UUP dump');
+            const latestUp7 = getLatestWin7Pack();
+
+            return {
+                question: "Что вам нужно сделать?",
+                subtitle: "Выберите вашу задачу — мы зададим 1–2 простых вопроса и сразу дадим нужную ссылку",
+                options: [
+                    {
+                        id: "win",
+                        icon: "🪟",
+                        badge: "Популярное",
+                        title: "Скачать Windows",
+                        desc: "Установить или переустановить систему на компьютер или ноутбук",
+                        question: "Для какого компьютера нужна Windows?",
+                        subtitle: "Выберите описание, которое лучше всего подходит к вашему устройству",
+                        options: [
+                            {
+                                id: "win11",
+                                icon: "🚀",
+                                badge: `Рекомендуется (${latestUup11})`,
+                                title: "Современный ПК или ноутбук (Windows 11)",
+                                desc: "Компьютеры с 8+ ГБ оперативной памяти. Самая актуальная и свежая система",
+                                question: "Какой вариант Windows 11 вам подойдёт?",
+                                subtitle: "Если не уверены — выбирайте первый (основной) вариант",
+                                options: [
+                                    {
+                                        id: "std",
+                                        icon: "✅",
+                                        badge: "Рекомендуется",
+                                        title: "Обычный компьютер или ноутбук (64-bit)",
+                                        desc: "Подойдёт большинству современных ПК (Intel / AMD). Внутри есть и Домашняя (Home), и Профессиональная (Pro) версии",
+                                        cleanInstallArch: "64-bit",
+                                        usbHint: "Windows 11",
+                                        results: [
+                                            {
+                                                badge: "🏆 Рекомендуется: Windows 11 от UUP dump (самые свежие обновления)",
+                                                note: NOTE_UUP,
+                                                details: { title: "Подробнее о UUP dump", html: DETAIL_UUP },
+                                                item: pickFromData('Windows', 'Windows by UUP dump', 'Windows 11', latestUup11, '64-bit')
+                                            },
+                                            {
+                                                badge: "💿 Оригинальный образ от Microsoft (MSDN / VLSC)",
+                                                alt: true,
+                                                note: NOTE_MSDN,
+                                                details: [
+                                                    { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                    VERIFY_ISO_DETAIL
+                                                ],
+                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 11', latestMsdn11, 'Consumer Edition', '64-bit')
+                                            },
+                                            {
+                                                badge: "🛠️ Доп. вариант: сборка от rgadguard",
+                                                alt: true,
+                                                note: NOTE_RG,
+                                                warn: WARN_NO_UNATTEND,
+                                                details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                item: pickFromData('Windows', 'Windows by rgadguard', 'Windows 11', latestRg11, '64-bit')
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        id: "ltsc",
+                                        icon: "🏢",
+                                        badge: "Для особых задач",
+                                        badgeType: "neutral",
+                                        title: "Консервативная без новых функций (Windows 11 LTSC)",
+                                        desc: "Корпоративная версия без Microsoft Store и ежегодных крупных обновлений. Если сомневаетесь — выберите обычную Windows 11",
+                                        introNote: "<b>Общее для всех образов LTSC:</b> минимум предустановленных приложений (нет Store и UWP-программ) и отсутствие ежегодных обновлений функций. <b>⚠️ Файл автоустановки <code>autounattend.xml</code> не совместим с Enterprise / LTSC</b> — если нужна обычная Windows 11 без мусора, выберите первый вариант (Обычный компьютер) и используйте <code>autounattend.xml</code>.",
+                                        topDetails: [LTSC11_MYTHS_DETAIL],
+                                        bottomDetails: [LTSC11_IOT_DETAIL],
+                                        usbHint: "Windows 11",
+                                        results: [
+                                            {
+                                                badge: "🏆 Рекомендуется: Официальный Windows 11 Enterprise LTSC 2024 (MSDN / VLSC)",
+                                                note: NOTE_MSDN,
+                                                details: [
+                                                    { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                    VERIFY_ISO_DETAIL
+                                                ],
+                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Enterprise', 'Windows 11', 'LTSC 2024')
+                                            },
+                                            {
+                                                badge: "🛠️ Сборка Windows 11 LTSC 2024 от rgadguard",
+                                                alt: true,
+                                                note: NOTE_RG,
+                                                details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                item: pickFromData('Windows', 'Windows by rgadguard', 'Windows Enterprise', 'Windows 11 LTSC 2024', '64-bit')
+                                            },
+                                            {
+                                                badge: "🌐 Официальный Windows 11 IoT Enterprise LTSC 2024 (MSDN / VLSC, English)",
+                                                alt: true,
+                                                note: NOTE_MSDN,
+                                                details: [
+                                                    { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                    VERIFY_ISO_DETAIL
+                                                ],
+                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Enterprise', 'Windows 11', 'IoT LTSC 2024', '64-bit')
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        id: "arm",
+                                        icon: "🍏",
+                                        badge: "Apple M1–M4 / ARM",
+                                        title: "Для Mac на чипах Apple или ARM-ноутбуков (ARM64)",
+                                        desc: "Специальная версия ARM64 для виртуальных машин (Parallels, VMware) и ноутбуков на Snapdragon",
+                                        cleanInstallArch: "ARM64",
+                                        usbHint: "Windows 11",
+                                        results: [
+                                            {
+                                                badge: "🏆 Рекомендуется: Windows 11 ARM64 от UUP dump (самые свежие обновления)",
+                                                note: NOTE_UUP,
+                                                details: { title: "Подробнее о UUP dump", html: DETAIL_UUP },
+                                                item: pickFromData('Windows', 'Windows by UUP dump', 'Windows 11', latestUup11, 'ARM64')
+                                            },
+                                            {
+                                                badge: "💿 Оригинальный образ Windows 11 ARM64 (MSDN / VLSC)",
+                                                alt: true,
+                                                note: NOTE_MSDN,
+                                                details: [
+                                                    { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                    VERIFY_ISO_DETAIL
+                                                ],
+                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 11', latestMsdn11, 'Consumer Edition', 'ARM64')
+                                            },
+                                            {
+                                                badge: "🛠️ Доп. вариант: сборка ARM64 от rgadguard",
+                                                alt: true,
+                                                note: NOTE_RG,
+                                                warn: WARN_NO_UNATTEND,
+                                                details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                item: pickFromData('Windows', 'Windows by rgadguard', 'Windows 11', latestRg11, 'ARM64')
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+				id: "win10",
+                                icon: "💻",
+                                badge: "Проверенная 22H2",
+                                title: "Средний или более старый ПК (Windows 10)",
+                                desc: "Компьютеры с 4+ ГБ ОЗУ или без поддержки Windows 11. Привычная и стабильная система",
+                                question: "Какой вариант Windows 10 вам нужен?",
+                                subtitle: "Выберите в зависимости от объёма оперативной памяти и ваших задач",
+                                options: [
+                                    {
+                                        id: "std10",
+                                        icon: "✅",
+                                        badge: "Рекомендуется",
+                                        title: "Обычный компьютер (64-bit, 4+ ГБ ОЗУ)",
+                                        desc: "Полноценная 64-битная Windows 10 22H2 (включает Домашнюю и Профессиональную редакции)",
+                                        topDetails: [WIN10_EOL_DETAIL],
+                                        cleanInstallArch: "64-bit",
+                                        usbHint: "Windows 10",
+                                        results: [
+                                            {
+                                                badge: "🏆 Рекомендуется: Windows 10 22H2 от UUP dump (самые свежие обновления)",
+                                                note: NOTE_UUP,
+                                                details: { title: "Подробнее о UUP dump", html: DETAIL_UUP },
+                                                item: pickFromData('Windows', 'Windows by UUP dump', 'Windows 10 22H2', '64-bit')
+                                            },
+                                            {
+                                                badge: "🛠️ Сборка от rgadguard (со свежими обновлениями)",
+                                                alt: true,
+                                                note: NOTE_RG,
+                                                warn: WARN_NO_UNATTEND,
+                                                details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                item: pickFromData('Windows', 'Windows by rgadguard', 'Windows 10 22H2', '64-bit')
+                                            },
+                                            {
+                                                badge: "💿 Оригинальный образ от Microsoft (MSDN / VLSC — релиз октября 2025)",
+                                                alt: true,
+                                                note: NOTE_MSDN,
+                                                details: [
+                                                    { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                    VERIFY_ISO_DETAIL
+                                                ],
+                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 10 22H2', 'Consumer Edition', '64-bit')
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        id: "ltsc10",
+                                        icon: "🏢",
+                                        badge: "Для особых задач",
+                                        badgeType: "neutral",
+                                        title: "Консервативная с долгой поддержкой (Windows 10 LTSC 2021)",
+                                        desc: "Корпоративная версия без Microsoft Store с обновлениями до 2027 (или до 2032 для IoT). Если сомневаетесь — выберите обычную Windows 10",
+                                        introNote: "<b>Общее для всех образов LTSC:</b> минимум предустановленных приложений (нет Store и UWP-программ) и длительный срок обновлений безопасности. <b>⚠️ Файл автоустановки <code>autounattend.xml</code> не совместим с Enterprise / LTSC</b> — если нужна обычная Windows 10 без мусора, выберите первый вариант (Обычный компьютер) и используйте <code>autounattend.xml</code>.",
+                                        topDetails: [LTSC10_MYTHS_DETAIL],
+                                        bottomDetails: [LTSC10_IOT_DETAIL],
+                                        usbHint: "Windows 10",
+                                        results: [
+                                            {
+                                                badge: "🏆 Рекомендуется: Официальный Windows 10 Enterprise LTSC 2021 (MSDN / VLSC, 64-bit)",
+                                                note: NOTE_MSDN,
+                                                details: [
+                                                    { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                    VERIFY_ISO_DETAIL
+                                                ],
+                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Enterprise', 'Windows 10', 'LTSC', '2021', '64-bit')
+                                            },
+                                            {
+                                                badge: "🛠️ Сборка Windows 10 LTSC 2021 от rgadguard (64-bit)",
+                                                alt: true,
+                                                note: NOTE_RG,
+                                                details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                item: pickFromData('Windows', 'Windows by rgadguard', 'Windows Enterprise', 'Windows 10', 'LTSC', '2021', '64-bit')
+                                            },
+                                            {
+                                                badge: "🌐 Официальный Windows 10 IoT Enterprise LTSC 2021 (MSDN / VLSC, 64-bit, English)",
+                                                alt: true,
+                                                note: NOTE_MSDN,
+                                                details: [
+                                                    { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                    VERIFY_ISO_DETAIL
+                                                ],
+                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Enterprise', 'Windows 10', 'IoT LTSC', '2021', '64-bit')
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        id: "x86_10",
+                                        icon: "📟",
+                                        badge: "Меньше 4 ГБ ОЗУ",
+                                        title: "Для старых компьютеров с 1–3 ГБ памяти (32-bit)",
+                                        desc: "32-разрядная Windows 10 22H2 специально для маломощных ПК и старых нетбуков",
+                                        topDetails: [WIN10_EOL_DETAIL],
+                                        cleanInstallArch: "32-bit",
+                                        usbHint: "Windows 10",
+                                        results: [
+                                            {
+                                                badge: "🏆 Рекомендуется: Windows 10 22H2 от UUP dump (32-bit)",
+                                                note: NOTE_UUP,
+                                                details: { title: "Подробнее о UUP dump", html: DETAIL_UUP },
+                                                item: pickFromData('Windows', 'Windows by UUP dump', 'Windows 10 22H2', '32-bit')
+                                            },
+                                            {
+                                                badge: "🛠️ Сборка от rgadguard (32-bit, со свежими обновлениями)",
+                                                alt: true,
+                                                note: NOTE_RG,
+                                                warn: WARN_NO_UNATTEND,
+                                                details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                item: pickFromData('Windows', 'Windows by rgadguard', 'Windows 10 22H2', '32-bit')
+                                            },
+                                            {
+                                                badge: "💿 Оригинальный образ Windows 10 22H2 (MSDN / VLSC, 32-bit — релиз октября 2025)",
+                                                alt: true,
+                                                note: NOTE_MSDN,
+                                                details: [
+                                                    { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                    VERIFY_ISO_DETAIL
+                                                ],
+                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 10 22H2', 'Consumer Edition', '32-bit')
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                id: "legacy",
+                                icon: "🕰️",
+                                badge: "Win 8.1 / 7",
+                                title: "Очень старый компьютер (Windows 8.1, Windows 7)",
+                                desc: "Классические системы для старого железа, которое не тянет Windows 10",
+                                question: "Какую систему вы хотите установить?",
+                                subtitle: "Выберите подходящую классическую систему для вашего компьютера",
+                                options: [
+                                    {
+                                        id: "win81",
+                                        icon: "🔵",
+                                        badge: "Рекомендуется",
+                                        title: "Windows 8.1 UP3",
+                                        desc: "Быстрая и стабильная система для старых ПК и ноутбуков, потребляет меньше ресурсов, чем Windows 10",
+                                        question: "Сколько оперативной памяти в вашем компьютере?",
+                                        subtitle: "Если 4 ГБ и больше — выбирайте 64-bit, если меньше 4 ГБ — 32-bit",
+                                        options: [
+                                            {
+                                                id: "x64",
+                                                icon: "⚡",
+                                                badge: "4+ ГБ ОЗУ",
+                                                title: "64-bit (для большинства ПК)",
+                                                desc: "Подходит для компьютеров и ноутбуков с 4 ГБ оперативной памяти и больше",
+                                                usbHint: "Windows 8",
+                                                results: [
+                                                    {
+                                                        badge: "🏆 Рекомендуется: Windows 8.1 UP3 от rgadguard (64-bit)",
+                                                        note: NOTE_RG,
+                                                        details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                        item: pickFromData('Windows', 'Windows by rgadguard', 'Windows 8.1 UP3', '64-bit')
+                                                    },
+                                                    {
+                                                        badge: "💿 Оригинальная Windows 8.1 UP3 Home & Pro (MSDN / VLSC, 64-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 8.1 UP3', 'Home & Pro', '64-bit')
+                                                    },
+                                                    {
+                                                        badge: "🏢 Оригинальная Windows 8.1 UP3 Enterprise (MSDN / VLSC, 64-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 8.1 UP3', 'Enterprise', '64-bit')
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                id: "x86",
+                                                icon: "📟",
+                                                badge: "Меньше 4 ГБ ОЗУ",
+                                                badgeType: "neutral",
+                                                title: "32-bit (для старых ПК с 1–3 ГБ ОЗУ)",
+                                                desc: "32-разрядная версия для старых компьютеров и нетбуков",
+                                                usbHint: "Windows 8",
+                                                results: [
+                                                    {
+                                                        badge: "🏆 Рекомендуется: Windows 8.1 UP3 от rgadguard (32-bit)",
+                                                        note: NOTE_RG,
+                                                        details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                        item: pickFromData('Windows', 'Windows by rgadguard', 'Windows 8.1 UP3', '32-bit')
+                                                    },
+                                                    {
+                                                        badge: "💿 Оригинальная Windows 8.1 UP3 Home & Pro (MSDN / VLSC, 32-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 8.1 UP3', 'Home & Pro', '32-bit')
+                                                    },
+                                                    {
+                                                        badge: "🏢 Оригинальная Windows 8.1 UP3 Enterprise (MSDN / VLSC, 32-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 8.1 UP3', 'Enterprise', '32-bit')
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        id: "win81_emb",
+                                        icon: "🪶",
+                                        badge: "Аналог LTSC для 8.1",
+                                        badgeType: "neutral",
+                                        title: "Windows 8.1 Embedded Industry",
+                                        desc: "Максимально чистая официальная Windows 8.1 без предустановленных Metro-приложений — прародитель Windows LTSC",
+                                        question: "Сколько оперативной памяти в вашем компьютере?",
+                                        subtitle: "Если 4 ГБ и больше — выбирайте 64-bit, если меньше 4 ГБ — 32-bit",
+                                        options: [
+                                            {
+                                                id: "x64",
+                                                icon: "⚡",
+                                                badge: "4+ ГБ ОЗУ",
+                                                title: "64-bit (для большинства ПК)",
+                                                desc: "Подходит для компьютеров и ноутбуков с 4 ГБ оперативной памяти и больше",
+                                                topDetails: [WIN81_EMB_DETAIL],
+                                                usbHint: "Windows 8",
+                                                results: [
+                                                    {
+                                                        badge: "🏆 Оригинальная Windows 8.1 UP3 Embedded Industry Pro (MSDN / VLSC, 64-bit)",
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 8.1 UP3', 'Embedded Industry Pro', '64-bit')
+                                                    },
+                                                    {
+                                                        badge: "🏢 Оригинальная Windows 8.1 UP3 Embedded IndustryE (MSDN / VLSC, 64-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 8.1 UP3', 'Embedded IndustryE', '64-bit')
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                id: "x86",
+                                                icon: "📟",
+                                                badge: "Меньше 4 ГБ ОЗУ",
+                                                badgeType: "neutral",
+                                                title: "32-bit (для старых ПК с 1–3 ГБ ОЗУ)",
+                                                desc: "32-разрядная версия для старых компьютеров и нетбуков",
+                                                topDetails: [WIN81_EMB_DETAIL],
+                                                usbHint: "Windows 8",
+                                                results: [
+                                                    {
+                                                        badge: "🏆 Оригинальная Windows 8.1 UP3 Embedded Industry Pro (MSDN / VLSC, 32-bit)",
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 8.1 UP3', 'Embedded Industry Pro', '32-bit')
+                                                    },
+                                                    {
+                                                        badge: "🏢 Оригинальная Windows 8.1 UP3 Embedded IndustryE (MSDN / VLSC, 32-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 8.1 UP3', 'Embedded IndustryE', '32-bit')
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        id: "win7",
+                                        icon: "🟢",
+                                        badge: "Легендарная",
+                                        title: "Windows 7 SP1",
+                                        desc: "Классическая Windows 7 со свежими обновлениями или строго оригинальный образ Ultimate",
+                                        question: "Сколько оперативной памяти в вашем компьютере?",
+                                        subtitle: "Если 4 ГБ и больше — выбирайте 64-bit, если меньше 4 ГБ — 32-bit",
+                                        options: [
+                                            {
+                                                id: "x64",
+                                                icon: "⚡",
+                                                badge: "4+ ГБ ОЗУ",
+                                                title: "64-bit (для большинства ПК)",
+                                                desc: "Подходит для компьютеров и ноутбуков с 4 ГБ оперативной памяти и больше",
+                                                usbHint: "Windows 7",
+                                                results: [
+                                                    {
+                                                        badge: "🏆 Рекомендуется: Windows 7 SP1 от rgadguard (64-bit)",
+                                                        note: NOTE_RG,
+                                                        details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                        item: pickFromData('Windows', 'Windows by rgadguard', 'Windows 7 SP1', '64-bit')
+                                                    },
+                                                    {
+                                                        badge: `🔄 Windows 7 SP1 + UpdatePack7R2 ${latestUp7} (64-bit, Все редакции)`,
+                                                        alt: true,
+                                                        note: NOTE_UP7,
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 7 SP1 + UpdatePack7R2', latestUp7, 'Все Редакции', '64-bit')
+                                                    },
+                                                    {
+                                                        badge: "💿 Оригинальная Windows 7 SP1 Ultimate (MSDN / VLSC, 64-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 7 SP1', 'Русский', 'Ultimate', '64-bit')
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                id: "x86",
+                                                icon: "📟",
+                                                badge: "Меньше 4 ГБ ОЗУ",
+                                                badgeType: "neutral",
+                                                title: "32-bit (для старых ПК с 1–3 ГБ ОЗУ)",
+                                                desc: "32-разрядная версия для старых компьютеров и нетбуков",
+                                                usbHint: "Windows 7",
+                                                results: [
+                                                    {
+                                                        badge: "🏆 Рекомендуется: Windows 7 SP1 от rgadguard (32-bit)",
+                                                        note: NOTE_RG,
+                                                        details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                        item: pickFromData('Windows', 'Windows by rgadguard', 'Windows 7 SP1', '32-bit')
+                                                    },
+                                                    {
+                                                        badge: `🔄 Windows 7 SP1 + UpdatePack7R2 ${latestUp7} (32-bit, Все редакции)`,
+                                                        alt: true,
+                                                        note: NOTE_UP7,
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 7 SP1 + UpdatePack7R2', latestUp7, 'Все Редакции', '32-bit')
+                                                    },
+                                                    {
+                                                        badge: "💿 Оригинальная Windows 7 SP1 Ultimate (MSDN / VLSC, 32-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows 7 SP1', 'Русский', 'Ultimate', '32-bit')
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                id: "server",
+                                icon: "🖥️",
+                                badge: "2003–2025",
+                                badgeType: "neutral",
+                                title: "Windows Server",
+                                desc: "Серверные операционные системы Microsoft — от актуальных 2025 / 2022 до классических поколений",
+                                question: "Какое поколение Windows Server вам нужно?",
+                                subtitle: "Выберите актуальную ветку или серверную ОС нужного поколения",
+                                options: [
+                                    {
+                                        id: "srv_modern",
+                                        icon: "🚀",
+                                        badge: "Рекомендуется",
+                                        title: "Современные и обновляемые (2025, 2022)",
+                                        desc: "Актуальные серверные ОС с регулярными обновлениями от Microsoft (64-bit)",
+                                        usbHint: "Windows Server",
+                                        results: [
+                                            {
+                                                badge: "🏆 Рекомендуется: Windows Server 2025 (MSDN / VLSC, 64-bit)",
+                                                note: NOTE_MSDN,
+                                                details: [
+                                                    { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                    VERIFY_ISO_DETAIL
+                                                ],
+                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Server', 'Server 2025')
+                                            },
+                                            {
+                                                badge: "💿 Windows Server 2022 (MSDN / VLSC, 64-bit)",
+                                                alt: true,
+                                                note: NOTE_MSDN,
+                                                details: [
+                                                    { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                    VERIFY_ISO_DETAIL
+                                                ],
+                                                item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Server', 'Server 2022')
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        id: "srv_mid",
+                                        icon: "🏢",
+                                        badge: "2012–2019",
+                                        badgeType: "neutral",
+                                        title: "Предыдущие поколения (Server 2019, 2016, 2012 R2, 2012)",
+                                        desc: "Серверные версии на базе Windows 10, 8.1 и 8 (только 64-bit)",
+                                        question: "Какие образы предпочитаете?",
+                                        subtitle: "Сборки от rgadguard уже содержат свежие обновления; официальные — оригиналы MSDN / VLSC",
+                                        options: [
+                                            {
+                                                id: "srv_mid_rg",
+                                                icon: "🛠️",
+                                                badge: "Со свежими обновлениями",
+                                                title: "Сборки от rgadguard",
+                                                desc: "Образы на базе MSDN с интегрированными актуальными обновлениями (2019, 2016, 2012 R2 UP3, 2012)",
+                                                usbHint: "Windows Server",
+                                                results: [
+                                                    {
+                                                        badge: "🛠️ Windows Server 2019 от rgadguard (64-bit)",
+                                                        note: NOTE_RG,
+                                                        details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                        item: pickFromData('Windows', 'Windows by rgadguard', 'Windows Server', 'Server 2019')
+                                                    },
+                                                    {
+                                                        badge: "🛠️ Windows Server 2016 от rgadguard (64-bit)",
+                                                        alt: true,
+                                                        note: NOTE_RG,
+                                                        details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                        item: pickFromData('Windows', 'Windows by rgadguard', 'Windows Server', 'Server 2016')
+                                                    },
+                                                    {
+                                                        badge: "🛠️ Windows Server 2012 R2 UP3 от rgadguard (64-bit)",
+                                                        alt: true,
+                                                        note: NOTE_RG,
+                                                        details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                        item: pickFromData('Windows', 'Windows by rgadguard', 'Windows Server', 'Server 2012', 'R2 UP3')
+                                                    },
+                                                    {
+                                                        badge: "🛠️ Windows Server 2012 UP1 от rgadguard (64-bit)",
+                                                        alt: true,
+                                                        note: NOTE_RG,
+                                                        details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                        item: pickFromData('Windows', 'Windows by rgadguard', 'Windows Server', 'Server 2012', 'UP1')
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                id: "srv_mid_msdn",
+                                                icon: "💿",
+                                                badge: "MSDN / VLSC",
+                                                badgeType: "neutral",
+                                                title: "Официальные образы (MSDN / VLSC)",
+                                                desc: "Строго оригинальные образы от Microsoft без изменений (2019, 2016 VL, 2012 R2 UP3 VL, 2012 VL)",
+                                                usbHint: "Windows Server",
+                                                results: [
+                                                    {
+                                                        badge: "💿 Windows Server 2019 (MSDN / VLSC, 64-bit)",
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Server', 'Server 2019')
+                                                    },
+                                                    {
+                                                        badge: "💿 Windows Server 2016 VL (MSDN / VLSC, 64-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Server', 'Server 2016 VL')
+                                                    },
+                                                    {
+                                                        badge: "💿 Windows Server 2012 R2 UP3 VL (MSDN / VLSC, 64-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Server', 'Server 2012', 'R2 UP3 VL')
+                                                    },
+                                                    {
+                                                        badge: "💿 Windows Server 2012 VL (MSDN / VLSC, 64-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Server', 'Server 2012', 'VL')
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        id: "srv_old",
+                                        icon: "🕰️",
+                                        badge: "2003–2008 R2",
+                                        badgeType: "neutral",
+                                        title: "Устаревшие (Server 2008 R2, 2008, 2003)",
+                                        desc: "Серверные ОС на базе Windows 7, Vista и XP (64-bit и 32-bit)",
+                                        question: "Какие образы предпочитаете?",
+                                        subtitle: "Сборки от rgadguard содержат обновления для 2008 / 2008 R2; в официальных также есть Server 2003",
+                                        options: [
+                                            {
+                                                id: "srv_old_rg",
+                                                icon: "🛠️",
+                                                badge: "Со свежими обновлениями",
+                                                title: "Сборки от rgadguard",
+                                                desc: "Обновлённые образы Server 2008 R2 SP1 (64-bit) и Server 2008 SP2 (64-bit и 32-bit)",
+                                                introNote: "У rgadguard представлены обновлённые образы <b>Server 2008 R2 SP1</b> (только 64-bit) и <b>Server 2008 SP2</b> (64-bit и 32-bit). Если нужен <b>Server 2003 R2 SP2</b> — вернитесь на шаг назад и выберите «Официальные образы (MSDN / VLSC)».",
+                                                usbHint: "Server 2008",
+                                                results: [
+                                                    {
+                                                        badge: "🛠️ Windows Server 2008 R2 SP1 от rgadguard (64-bit)",
+                                                        note: NOTE_RG,
+                                                        details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                        item: pickFromData('Windows', 'Windows by rgadguard', 'Windows Server', 'Server 2008', 'R2 SP1')
+                                                    },
+                                                    {
+                                                        badge: "🛠️ Windows Server 2008 SP2 от rgadguard (64-bit)",
+                                                        alt: true,
+                                                        note: NOTE_RG,
+                                                        details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                        item: pickFromData('Windows', 'Windows by rgadguard', 'Windows Server', 'Server 2008', 'SP2', '64-bit')
+                                                    },
+                                                    {
+                                                        badge: "📟 Windows Server 2008 SP2 от rgadguard (32-bit)",
+                                                        alt: true,
+                                                        note: NOTE_RG,
+                                                        details: { title: "Подробнее о сборке rgadguard", html: DETAIL_RG },
+                                                        item: pickFromData('Windows', 'Windows by rgadguard', 'Windows Server', 'Server 2008', 'SP2', '32-bit')
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                id: "srv_old_msdn",
+                                                icon: "💿",
+                                                badge: "MSDN / VLSC",
+                                                badgeType: "neutral",
+                                                title: "Официальные образы (MSDN / VLSC)",
+                                                desc: "Оригинальные образы Server 2008 R2 SP1, Server 2008 SP2 и Server 2003 R2 SP2 Standard (64-bit и 32-bit)",
+                                                introNote: "<b>Server 2008 R2 SP1</b> существует только в версии 64-bit; <b>Server 2008 SP2</b> и <b>Server 2003 Standard</b> доступны в 64-bit и 32-bit. Для записи <b>Server 2003</b> на флешку используйте утилиту для Windows XP из раздела «Запись Windows на флешку».",
+                                                usbHint: "Server 2008",
+                                                results: [
+                                                    {
+                                                        badge: "💿 Windows Server 2008 R2 SP1 VL (MSDN / VLSC, 64-bit)",
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Server', 'Server 2008', 'R2 SP1 VL')
+                                                    },
+                                                    {
+                                                        badge: "💿 Windows Server 2008 SP2 (MSDN / VLSC, 64-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Server', 'Server 2008', 'SP2', '64-bit')
+                                                    },
+                                                    {
+                                                        badge: "📟 Windows Server 2008 SP2 (MSDN / VLSC, 32-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Server', 'Server 2008', 'SP2', '32-bit')
+                                                    },
+                                                    {
+                                                        badge: "💿 Windows Server 2003 Standard R2 SP2 VL (MSDN / VLSC, 64-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Server', 'Server 2003 R2 SP2 VL', 'Standard', '64-bit')
+                                                    },
+                                                    {
+                                                        badge: "📟 Windows Server 2003 Standard R2 SP2 VL (MSDN / VLSC, 32-bit)",
+                                                        alt: true,
+                                                        note: NOTE_MSDN,
+                                                        details: [
+                                                            { title: "Подробнее об MSDN / VLSC", html: DETAIL_MSDN },
+                                                            VERIFY_ISO_DETAIL
+                                                        ],
+                                                        item: pickFromData('Windows', 'Оригинальные образы Windows', 'Windows Server', 'Server 2003 R2 SP2 VL', 'Standard', '32-bit')
+                                                    }
+                                                ]
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        id: "office",
+                        icon: "📄",
+                        badge: "Word, Excel",
+                        title: "Скачать Microsoft Office",
+                        desc: "Word, Excel, PowerPoint и другие программы для Windows или Mac",
+                        question: "Для какой операционной системы нужен Office?",
+                        subtitle: "Выберите вашу ОС — мы подберём совместимые офлайн-образы и утилиты",
+                        options: [
+                            {
+                                id: "off_win",
+                                icon: "🪟",
+                                badge: "Рекомендуется",
+                                title: "Для Windows 10 и 11",
+                                desc: "Офлайн-образы Office 2016–2024, 365 (ставятся без VPN, удобный выбор компонентов) + утилита для удаления старого Office",
+                                topDetails: [OFFICE_WIN10_INSTALL_DETAIL, OFFICE_RETAIL_VOL_DETAIL],
+                                results: [
+                                    {
+                                        badge: "🏆 Рекомендуется: Office 2016–2024, 365 Retail от rgadguard (офлайн, без VPN)",
+                                        note: NOTE_OFFICE_RG_C2R,
+                                        details: { title: "Подробнее об Office от rgadguard", html: DETAIL_OFFICE_RG },
+                                        item: pickFromData('Office', 'Office by rgadguard', '2016-2024', '2016-2024, 365 (для Windows 10 и 11)', 'Retail Channel')
+                                    },
+                                    {
+                                        badge: "🏢 Офлайн-образ Office 2016–2024, 365 Volume от rgadguard (корпоративный канал)",
+                                        alt: true,
+                                        note: NOTE_OFFICE_RG_C2R,
+                                        details: { title: "Подробнее об Office от rgadguard", html: DETAIL_OFFICE_RG },
+                                        item: pickFromData('Office', 'Office by rgadguard', '2016-2024', '2016-2024, 365 (для Windows 10 и 11)', 'Volume Channel')
+                                    },
+                                    {
+                                        badge: "🧹 Office Installer+ от Ratiborus (удаление старого Office + онлайн-установка)",
+                                        alt: true,
+                                        note: NOTE_OFFICE_RAT,
+                                        details: { title: "Подробнее об утилитах Ratiborus", html: DETAIL_OFFICE_RAT },
+                                        item: pickFromData('Office', 'Ratiborus', 'Office Installer+')
+                                    }
+                                ]
+                            },
+                            {
+                                id: "off_win7",
+                                icon: "💻",
+                                badge: "Office 2016–2021",
+                                badgeType: "neutral",
+                                title: "Для Windows 7 и 8.1",
+                                desc: "Последние официальные версии Office 2016–2021 (для Win 8.1) и 2016–2019 (для Win 7)",
+                                question: "Какая версия Windows у вас установлена?",
+                                subtitle: "Для Windows 8.1 и Windows 7 вышли разные финальные сборки Office (x86 + x64 в одном образе)",
+                                options: [
+                                    {
+                                        id: "off_w81",
+                                        icon: "🔵",
+                                        badge: "До Office 2021",
+                                        title: "Windows 8.1 (и Server 2012 R2)",
+                                        desc: "Финальная сборка Office 2016–2021 Retail (x86 + x64, офлайн без VPN)",
+                                        topDetails: [OFFICE_WIN10_INSTALL_DETAIL],
+                                        results: [
+                                            {
+                                                badge: "🏆 Рекомендуется: Office 2016–2021 Retail для Windows 8.1 (x86 + x64, офлайн без VPN)",
+                                                note: NOTE_OFFICE_RG_C2R,
+                                                details: { title: "Подробнее об Office от rgadguard", html: DETAIL_OFFICE_RG },
+                                                item: pickFromData('Office', 'Office by rgadguard', '2016-2024', '2016-2021 (для Windows 8.1)')
+                                            },
+                                            {
+                                                badge: "🧹 Office Installer+ от Ratiborus (удаление старого Office)",
+                                                alt: true,
+                                                note: NOTE_OFFICE_RAT,
+                                                details: { title: "Подробнее об утилитах Ratiborus", html: DETAIL_OFFICE_RAT },
+                                                item: pickFromData('Office', 'Ratiborus', 'Office Installer+')
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        id: "off_w7",
+                                        icon: "🟢",
+                                        badge: "До Office 2019",
+                                        title: "Windows 7 SP1 (и Server 2008 R2)",
+                                        desc: "Финальная сборка Office 2016–2019 Retail (x86 + x64, офлайн без VPN)",
+                                        topDetails: [OFFICE_WIN10_INSTALL_DETAIL],
+                                        results: [
+                                            {
+                                                badge: "🏆 Рекомендуется: Office 2016–2019 Retail для Windows 7 (x86 + x64, офлайн без VPN)",
+                                                note: NOTE_OFFICE_RG_C2R,
+                                                details: { title: "Подробнее об Office от rgadguard", html: DETAIL_OFFICE_RG },
+                                                item: pickFromData('Office', 'Office by rgadguard', '2016-2024', '2016-2019 (для Windows 7)')
+                                            },
+                                            {
+                                                badge: "🧹 Office Installer+ от Ratiborus (удаление старого Office)",
+                                                alt: true,
+                                                note: NOTE_OFFICE_RAT,
+                                                details: { title: "Подробнее об утилитах Ratiborus", html: DETAIL_OFFICE_RAT },
+                                                item: pickFromData('Office', 'Ratiborus', 'Office Installer+')
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                id: "off_xp",
+                                icon: "🕰️",
+                                badge: "Ретро, 32-bit",
+                                badgeType: "neutral",
+                                title: "Для Windows XP и Vista",
+                                desc: "Классические 32-разрядные версии Office 2010 SP2 и Office 2007 SP3 для ретро-ПК",
+                                topDetails: [OFFICE_MSI_INSTALL_DETAIL],
+                                results: [
+                                    {
+                                        badge: "🏆 Рекомендуется: Office 2010 SP2 от rgadguard (32-bit — последняя версия для XP SP3 и Vista)",
+                                        note: NOTE_OFFICE_RG_MSI,
+                                        details: { title: "Подробнее об Office от rgadguard", html: DETAIL_OFFICE_RG },
+                                        item: pickFromData('Office', 'Office by rgadguard', '2010 SP2', '32-bit')
+                                    },
+                                    {
+                                        badge: "🕰️ Office 2007 SP3 от rgadguard (32-bit — работает даже на XP SP2)",
+                                        alt: true,
+                                        note: NOTE_OFFICE_RG_MSI,
+                                        details: { title: "Подробнее об Office от rgadguard", html: DETAIL_OFFICE_RG },
+                                        item: pickFromData('Office', 'Office by rgadguard', '2007 SP3')
+                                    }
+                                ]
+                            },
+                            {
+                                id: "off_mac",
+                                icon: "🍎",
+                                badge: "macOS",
+                                title: "Для macOS (MacBook, iMac, Mac mini)",
+                                desc: "Официальные установщики для macOS (весь пакет или программы по отдельности) + активатор лицензии",
+                                introNote: "<b>Важно:</b> после установки приложений Office <b>не открывайте их до запуска активатора</b> (Шаг 2). Подробную инструкцию и решение возможных проблем смотрите в спойлере ниже.",
+                                topDetails: [OFFICE_MAC_DETAIL],
+                                results: [
+                                    {
+                                        badge: "1️⃣ Шаг 1: Скачайте весь пакет Microsoft 365 и Office",
+                                        note: "Устанавливает сразу все приложения Office для macOS.",
+                                        item: pickFromData('Office', 'Office for macOS', 'Скачать / обновить', 'Microsoft 365 and Office')
+                                    },
+                                    {
+                                        badge: "2️⃣ Шаг 2: Скачайте и запустите Активатор (VL Serializer)",
+                                        note: "Внутри папки также есть инструмент Microsoft_Office_Reset для очистки старых лицензий.",
+                                        item: pickFromData('Office', 'Office for macOS', 'Активация')
+                                    },
+                                    {
+                                        badge: "📦 Только Word отдельно",
+                                        alt: true,
+                                        item: pickFromData('Office', 'Office for macOS', 'Скачать / обновить', 'Word')
+                                    },
+                                    {
+                                        badge: "📊 Только Excel отдельно",
+                                        alt: true,
+                                        item: pickFromData('Office', 'Office for macOS', 'Скачать / обновить', 'Excel')
+                                    },
+                                    {
+                                        badge: "📽️ Только PowerPoint отдельно",
+                                        alt: true,
+                                        item: pickFromData('Office', 'Office for macOS', 'Скачать / обновить', 'PowerPoint')
+                                    },
+                                    {
+                                        badge: "🗒️ Только OneNote отдельно",
+                                        alt: true,
+                                        item: pickFromData('Office', 'Office for macOS', 'Скачать / обновить', 'OneNote')
+                                    },
+                                    {
+                                        badge: "📧 Только Outlook отдельно",
+                                        alt: true,
+                                        item: pickFromData('Office', 'Office for macOS', 'Скачать / обновить', 'Outlook')
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        id: "activate",
+                        icon: "🔑",
+                        badge: "В 1 клик",
+                        title: "Активировать Windows или Office",
+                        desc: "Безопасная активация вашей системы и офисных программ за пару минут",
+                        results: [
+                            {
+                                badge: "🏆 Лучший способ: Microsoft Activation Scripts (MAS — Рекомендуется)",
+                                note: "Открытый и безопасный скрипт. Позволяет активировать Windows 10/11 навсегда (методом HWID) и Office (методом Ohook) без фоновых служб и риска вирусов. А также активировать получение расширенных обновлений безопасности (ESU) на Windows 10 через TSForge",
+                                item: pickFromData('Активировать Windows', 'Microsoft Activation Scripts')
+                            },
+                            {
+                                badge: "🍎 Активация Office на Mac (macOS)",
+                                alt: true,
+                                item: pickFromData('Office', 'Office for macOS', 'Активация')
+                            }
+                        ]
+                    },
+                    {
+                        id: "extra",
+                        icon: "✨",
+                        badge: "Без мусора",
+                        title: "Чистая полуавтоматическая установка Windows 10 и 11",
+                        desc: "Готовые файлы ответов autounattend.xml для установки Windows без предустановленного хлама",
+                        introNote: "Файл ответов <code>autounattend.xml</code> позволяет установить Windows 10/11 в полуавтоматическом режиме без предустановленного хлама. Просто скопируйте файл в корень загрузочной флешки рядом с <code>setup.exe</code>.<br><b>⚠️ Подходит только для обычных Windows 10 и 11 (UUP dump и MSDN / VLSC). Не совместим с rgadguard, Enterprise / LTSC и Windows Server.</b>",
+                        topDetails: [CLEAN_INSTALL_DETAIL],
+                        results: [
+                            {
+                                badge: "🏆 Рекомендуется: файл ответов для обычных ПК (64-bit)",
+                                note: "Для большинства компьютеров и ноутбуков на процессорах Intel и AMD (ОЗУ 4+ ГБ).",
+                                item: pickFromData('Чистая установка Windows', '64-bit')
+                            },
+                            {
+                                badge: "🍏 Файл ответов для процессоров ARM64",
+                                alt: true,
+                                note: "Для Mac на чипах Apple (виртуальные машины) и ноутбуков на Snapdragon.",
+                                item: pickFromData('Чистая установка Windows', 'ARM64')
+                            },
+                            {
+                                badge: "📟 Файл ответов для 32-битных систем (32-bit)",
+                                alt: true,
+                                note: "Для старых компьютеров с объёмом оперативной памяти меньше 4 ГБ.",
+                                item: pickFromData('Чистая установка Windows', '32-bit')
+                            }
+                        ]
+                    },
+                    {
+                        id: "usb",
+                        icon: "💾",
+                        badge: "В 1 клик",
+                        title: "Запись образа Windows на USB-накопитель",
+                        desc: "Программы для создания загрузочной флешки из скачанного ISO-образа",
+                        introNote: "Внутри каждой папки лежит несколько программ на выбор — скачивать их все не нужно, достаточно выбрать одну. Короткое сравнение утилит смотрите в спойлере ниже.",
+                        topDetails: [USB_TOOLS_DETAIL],
+                        results: [
+                            {
+                                badge: "🏆 Для Windows 8, 8.1, 10, 11 и Server (2012–2025)",
+                                note: "Внутри: Rufus (рекомендуется для одного образа), Ventoy (мультизагрузочная флешка) и Flashr (без ручного выбора MBR/GPT).",
+                                item: pickFromData('Запись образа Windows на USB-накопитель', 'Для Windows 8')
+                            },
+                            {
+                                badge: "🔵 Для Windows 7, Vista и Server 2008 / 2008 R2",
+                                alt: true,
+                                note: "Внутри: Rufus, Ventoy и FlashBoot Pro (помогает, если при установке Windows 7 не хватает драйверов USB 3.0).",
+                                item: pickFromData('Запись образа Windows на USB-накопитель', 'Для Windows 7')
+                            },
+                            {
+                                badge: "🟡 Для Windows XP и Server 2003",
+                                alt: true,
+                                note: "Специализированные утилиты для корректной записи старых образов Windows XP / Server 2003 на USB-флешку.",
+                                item: pickFromData('Запись образа Windows на USB-накопитель', 'Для Windows XP')
+                            }
+                        ]
+                    },
+                    {
+                        id: "bypass",
+                        icon: "🛡️",
+                        badge: "DPI / VPN / Proxy",
+                        title: "Обход блокировок (zapret, VPN, Telegram Proxy)",
+                        desc: "Утилиты для обхода замедлений (zapret, ByeByeDPI), VPN и прокси для Telegram",
+                        question: "Какой способ обхода блокировок вам нужен?",
+                        subtitle: "Выберите подходящий инструмент для вашего устройства",
+                        options: [
+                            {
+                                id: "dpi",
+                                icon: "⚡",
+                                badge: "Без снижения скорости",
+                                title: "zapret и ByeByeDPI",
+                                desc: "Обход замедления и DPI-блокировок без VPN: zapret для Windows и ByeByeDPI для Android",
+                                results: [
+                                    {
+                                        badge: "💻 Для Windows — zapret",
+                                        note: "Утилита для обхода DPI-блокировок и замедления сервисов на компьютерах с Windows.",
+                                        item: pickFromData('Обход блокировок', 'zapret, ByeByeDPI', 'Windows')
+                                    },
+                                    {
+                                        badge: "📱 Для Android — ByeByeDPI",
+                                        alt: true,
+                                        note: "Приложение для обхода DPI-блокировок на смартфонах Android без VPN и потери скорости.",
+                                        item: pickFromData('Обход блокировок', 'zapret, ByeByeDPI', 'Android')
+                                    }
+                                ]
+                            },
+                            {
+                                id: "vpn",
+                                icon: "🌐",
+                                badge: "В 1 клик",
+                                title: "VPN",
+                                desc: "Проверенные VPN-решения для доступа к заблокированным ресурсам",
+                                results: [
+                                    {
+                                        badge: "🌐 Программы VPN",
+                                        note: "Подборка рабочих VPN-клиентов и решений для обхода блокировок.",
+                                        item: pickFromData('Обход блокировок', 'VPN')
+                                    }
+                                ]
+                            },
+                            {
+                                id: "tg",
+                                icon: "✈️",
+                                badge: "Telegram",
+                                title: "Telegram Proxy",
+                                desc: "Быстрая работа Telegram без необходимости держать включённым VPN (Android и ПК)",
+                                results: [
+                                    {
+                                        badge: "📱 Для смартфонов Android",
+                                        note: "Быстрая настройка прокси для приложения Telegram на Android.",
+                                        item: pickFromData('Обход блокировок', 'Telegram Proxy', 'Android')
+                                    },
+                                    {
+                                        badge: "💻 Для компьютера (Telegram Desktop)",
+                                        alt: true,
+                                        note: "Быстрая настройка прокси для Telegram Desktop.",
+                                        item: pickFromData('Обход блокировок', 'Telegram Proxy', 'Telegram Desktop')
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            };
+        }
+
         const main = document.getElementById('main');
         const searchResultsContainer = document.getElementById('search-results-container');
         const searchInput = document.getElementById('search-input');
@@ -1439,11 +2981,61 @@
         const searchMeta = document.getElementById('search-meta');
         const selectionToolbar = document.getElementById('selection-toolbar');
         const selectionBreadcrumbs = document.getElementById('selection-breadcrumbs');
+        const backSelectionBtn = document.getElementById('back-selection-btn');
         const resetSelectionBtn = document.getElementById('reset-selection-btn');
         const shareSelectionBtn = document.getElementById('share-selection-btn');
-        let currentActivePath = [];
-	let isRestoringHash = false;
+        const uiChoiceModal = document.getElementById('ui-choice-modal');
+        const btnModeWizard = document.getElementById('btn-mode-wizard');
+        const btnModeClassic = document.getElementById('btn-mode-classic');
         const clearFavoritesBtn = document.getElementById('clear-favorites-btn');
+
+        let currentActivePath = [];
+        let wizardPathIds = [];
+        let isRestoringHash = false;
+
+        let uiMode = 'wizard';
+        let hasStoredUiMode = false;
+        try {
+            const savedUi = localStorage.getItem('wos:ui-mode');
+            if (savedUi === 'wizard' || savedUi === 'cards') {
+                uiMode = 'wizard';
+                hasStoredUiMode = (savedUi === 'wizard');
+            } else if (savedUi === 'classic') {
+                uiMode = 'classic';
+                hasStoredUiMode = true;
+            }
+        } catch (e) {}
+
+        function updateUiModeButtons() {
+            btnModeWizard.classList.toggle('active', uiMode === 'wizard');
+            btnModeClassic.classList.toggle('active', uiMode === 'classic');
+            btnModeWizard.setAttribute('aria-pressed', String(uiMode === 'wizard'));
+            btnModeClassic.setAttribute('aria-pressed', String(uiMode === 'classic'));
+        }
+
+        function setUiMode(mode, save = true) {
+            if (mode !== 'wizard' && mode !== 'classic') return;
+            uiMode = mode;
+            updateUiModeButtons();
+            if (save) {
+                try { localStorage.setItem('wos:ui-mode', mode); } catch (e) {}
+            }
+            uiChoiceModal.classList.remove('open');
+            main.innerHTML = '';
+            if (mode === 'wizard') {
+                wizardPathIds = [];
+                renderWizard();
+            } else {
+                updateToolbar([]);
+                buildNext(main, data, [], true);
+            }
+        }
+
+        btnModeWizard.addEventListener('click', () => setUiMode('wizard', true));
+        btnModeClassic.addEventListener('click', () => setUiMode('classic', true));
+        uiChoiceModal.querySelectorAll('[data-choose-ui]').forEach(btn => {
+            btn.addEventListener('click', () => setUiMode(btn.getAttribute('data-choose-ui'), true));
+        });
 
         let favorites = [];
         try {
@@ -1460,30 +3052,15 @@
                 localStorage.removeItem('my_favorites');
             }
         } catch (e) {
-            console.error("Ошибка чтения localStorage", e);
             favorites = [];
         }
 
         function escapeAttr(str) {
             if (!str) return '';
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;');
+            return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         }
-
-        function escapeRegExp(string) {
-            return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        }
-
-        function safeUrl(url) {
-            if (url && /^https?:\/\//i.test(url)) {
-                return url;
-            }
-            return '#'; 
-        }
+        function escapeRegExp(string) { return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+        function safeUrl(url) { return (url && /^https?:\/\//i.test(url)) ? url : '#'; }
 
 	function createSafeHighlightedHTML(text, tokens) {
             const valid = [...new Set(tokens.filter(t => t && t.trim()))].sort((a, b) => b.length - a.length);
@@ -1512,14 +3089,13 @@
             element.innerHTML = ''; 
             const parser = new DOMParser();
             const doc = parser.parseFromString(htmlString, 'text/html');
-            
             function sanitizeAndAppend(source, target) {
                 source.childNodes.forEach(node => {
                     if (node.nodeType === Node.TEXT_NODE) {
                         target.appendChild(document.createTextNode(node.nodeValue));
                     } else if (node.nodeType === Node.ELEMENT_NODE) {
                         const tagName = node.tagName.toLowerCase();
-                        if (['b', 'strong', 'br', 'span', 'i', 'p'].includes(tagName)) {
+                        if (['b', 'strong', 'br', 'span', 'i', 'p', 'ul', 'ol', 'li', 'code', 'table', 'thead', 'tbody', 'tr', 'th', 'td'].includes(tagName)) {
                             const newEl = document.createElement(tagName);
                             sanitizeAndAppend(node, newEl);
                             target.appendChild(newEl);
@@ -1537,33 +3113,21 @@
                     }
                 });
             }
-            
             sanitizeAndAppend(doc.body, element);
         }
 
         function saveFavorites() {
-            try {
-                localStorage.setItem('wos:favs:v1', JSON.stringify(favorites));
-            } catch (e) {
-                console.error("Ошибка записи в localStorage", e);
-            }
+            try { localStorage.setItem('wos:favs:v1', JSON.stringify(favorites)); } catch (e) {}
             renderFavorites();
             updateAllStarButtons();
         }
-
         function toggleFavorite(title, url, pathStr) {
             const index = favorites.findIndex(fav => fav.url === url);
-            if (index > -1) {
-                favorites.splice(index, 1); 
-            } else {
-                favorites.push({ title, url, path: pathStr }); 
-            }
+            if (index > -1) favorites.splice(index, 1);
+            else favorites.push({ title, url, path: pathStr });
             saveFavorites();
         }
-
-        function isFavorite(url) {
-            return favorites.some(fav => fav.url === url);
-        }
+        function isFavorite(url) { return favorites.some(fav => fav.url === url); }
 
         function createActionButtons(title, url, pathStr) {
             const actions = document.createElement('div');
@@ -1600,7 +3164,6 @@
             actions.appendChild(starBtn);
             actions.appendChild(copyBtn);
             actions.appendChild(linkBtn);
-            
             return actions;
         }
 
@@ -1608,41 +3171,30 @@
             const container = document.getElementById('favorites-container');
             const headerContainer = document.getElementById('favorites-header-container');
             const divider = document.getElementById('favorites-divider');
-            
             container.innerHTML = '';
-            
             if (favorites.length === 0) {
                 headerContainer.style.display = 'none';
                 divider.hidden = true;
                 return;
             }
-            
             headerContainer.style.display = 'flex';
             divider.hidden = false;
-
             const fragment = document.createDocumentFragment();
-
             favorites.forEach(fav => {
                 const item = document.createElement('div');
                 item.className = 'search-result-item';
-                
                 const pathDiv = document.createElement('div');
                 pathDiv.className = 'search-result-path';
                 pathDiv.textContent = fav.path;
                 item.appendChild(pathDiv);
-
                 const header = document.createElement('div');
                 header.className = 'search-result-header';
-
                 const titleSpan = document.createElement('span');
                 titleSpan.className = 'search-result-title';
                 titleSpan.textContent = fav.title;
                 header.appendChild(titleSpan);
-
-                const actions = createActionButtons(fav.title, fav.url, fav.path);
-                header.appendChild(actions);
+                header.appendChild(createActionButtons(fav.title, fav.url, fav.path));
                 item.appendChild(header);
-
                 fragment.appendChild(item);
             });
             container.appendChild(fragment);
@@ -1672,19 +3224,12 @@
         function updateAllStarButtons() {
             document.querySelectorAll('.favorite-btn').forEach(btn => {
                 const url = btn.getAttribute('data-url');
-                if (isFavorite(url)) {
-                    btn.classList.add('active');
-                    btn.innerHTML = '★';
-                    btn.title = "Удалить из избранного";
-                    btn.setAttribute('aria-label', "Удалить из избранного");
-                    btn.setAttribute('aria-pressed', 'true');
-                } else {
-                    btn.classList.remove('active');
-                    btn.innerHTML = '☆';
-                    btn.title = "Добавить в избранное";
-                    btn.setAttribute('aria-label', "Добавить в избранное");
-                    btn.setAttribute('aria-pressed', 'false');
-                }
+                const fav = isFavorite(url);
+                btn.classList.toggle('active', fav);
+                btn.innerHTML = fav ? '★' : '☆';
+                btn.title = fav ? "Удалить из избранного" : "Добавить в избранное";
+                btn.setAttribute('aria-label', btn.title);
+                btn.setAttribute('aria-pressed', String(fav));
             });
         }
 
@@ -1694,28 +3239,279 @@
             const card = document.createElement('div');
             card.className = 'search-result-item' + (hideTitle ? ' transparent-card' : '');
             if (!hideTitle) card.style.marginTop = '20px';
-            
             const header = document.createElement('div');
             header.className = 'search-result-header';
-            
             if (!hideTitle) {
                 const titleSpan = document.createElement('span');
                 titleSpan.className = 'search-result-title';
                 titleSpan.textContent = title;
                 header.appendChild(titleSpan);
             }
-            
-            const pathStr = path.join(' ➔ ');
-            const actions = createActionButtons(title, url, pathStr);
+            const actions = createActionButtons(title, url, path.join(' ➔ '));
             if (hideTitle) {
                 actions.style.margin = '0 auto';
                 actions.style.width = '100%';
                 actions.style.justifyContent = 'center';
             }
-            
             header.appendChild(actions);
             card.appendChild(header);
             return card;
+        }
+
+function createDetailsElement(title, html, extraClass = '') {
+            const details = document.createElement('details');
+            details.className = 'wizard-details' + (extraClass ? ' ' + extraClass : '');
+            const summary = document.createElement('summary');
+            summary.textContent = title;
+            const body = document.createElement('div');
+            body.className = 'wizard-details-body';
+            setSafeHTML(body, html);
+            details.appendChild(summary);
+            details.appendChild(body);
+            return details;
+        }
+
+        function appendCleanInstallSuggestion(container, arch) {
+            const item = pickFromData('Чистая установка Windows', arch);
+            if (!item) return;
+
+            const card = document.createElement('div');
+            card.className = 'search-result-item';
+            card.style.marginTop = '15px';
+            card.style.borderLeft = '4px solid var(--btn-primary-bg)';
+
+            const header = document.createElement('div');
+            header.className = 'search-result-header';
+
+            const titleSpan = document.createElement('span');
+            titleSpan.className = 'search-result-title';
+            titleSpan.textContent = `✨ Чистая установка без мусора — autounattend.xml (${arch})`;
+            header.appendChild(titleSpan);
+
+            header.appendChild(createActionButtons(`autounattend.xml (${arch})`, item.url, item.path));
+            card.appendChild(header);
+
+            const note = document.createElement('div');
+            note.className = 'usb-desc-text';
+            note.textContent = 'Файл ответов устанавливает Windows в полуавтоматическом режиме без предустановленного хлама. Просто скопируйте его в корень загрузочной флешки рядом с setup.exe.';
+            card.appendChild(note);
+
+            const warn = document.createElement('div');
+            warn.className = 'wizard-warn-box';
+            warn.textContent = '⚠️ Подходит только для обычных Windows 10 и 11 (UUP dump и MSDN / VLSC). Не совместим со сборками rgadguard, редакциями Enterprise / LTSC и Windows Server.';
+            card.appendChild(warn);
+
+            if (sourceDescs['Чистая установка Windows']) {
+                card.appendChild(createDetailsElement('Подробная инструкция и просмотр настроек', sourceDescs['Чистая установка Windows']));
+            }
+
+            container.appendChild(card);
+        }
+
+        function renderWizard() {
+            main.innerHTML = '';
+            const tree = getWizardTree();
+            let node = tree;
+            const titlesTrail = [];
+
+            for (const stepId of wizardPathIds) {
+                if (!node.options) break;
+                const next = node.options.find(o => o.id === stepId);
+                if (!next) break;
+                titlesTrail.push(next.title);
+                node = next;
+            }
+
+            currentActivePath = titlesTrail;
+            if (titlesTrail.length > 0 && !searchInput.value.trim()) {
+                selectionToolbar.style.display = 'flex';
+                selectionBreadcrumbs.textContent = titlesTrail.join(' ➔ ');
+                backSelectionBtn.style.display = 'inline-block';
+            } else {
+                selectionToolbar.style.display = 'none';
+                selectionBreadcrumbs.textContent = '';
+                backSelectionBtn.style.display = 'none';
+            }
+
+            try {
+                const newHash = wizardPathIds.length > 0 ? '#wizard/' + wizardPathIds.map(encodeURIComponent).join('/') : '';
+                if (window.location.hash !== newHash) {
+                    history.replaceState(null, '', newHash || window.location.pathname + window.location.search);
+                }
+            } catch (e) {}
+
+            if (node.descKey && sourceDescs[node.descKey]) {
+                const descDiv = document.createElement('div');
+                descDiv.className = 'desc';
+                setSafeHTML(descDiv, sourceDescs[node.descKey]);
+                descDiv.style.display = 'block';
+                main.appendChild(descDiv);
+            }
+
+            if (node.results) {
+                const qBox = document.createElement('div');
+                qBox.className = 'wizard-question-box';
+                const qTitle = document.createElement('h2');
+                qTitle.className = 'wizard-question-title';
+                qTitle.textContent = '🎯 Готово! Вот что вам подойдёт:';
+                const qSub = document.createElement('p');
+                qSub.className = 'wizard-question-sub';
+                qSub.textContent = 'Нажмите «Скачать / Перейти» напротив нужного варианта или сохраните его в избранное (☆)';
+                qBox.appendChild(qTitle);
+                qBox.appendChild(qSub);
+                main.appendChild(qBox);
+
+                if (node.introNote) {
+                    const introDiv = document.createElement('div');
+                    introDiv.className = 'desc';
+                    setSafeHTML(introDiv, node.introNote);
+                    introDiv.style.display = 'block';
+                    main.appendChild(introDiv);
+                }
+
+                if (Array.isArray(node.topDetails)) {
+                    node.topDetails.forEach(d => {
+                        main.appendChild(createDetailsElement(d.title, d.html, 'top-block'));
+                    });
+                }
+
+                node.results.forEach(res => {
+                    if (!res.item) return;
+                    const card = document.createElement('div');
+                    card.className = 'search-result-item';
+
+                    if (res.badge) {
+                        const badge = document.createElement('div');
+                        const typeClass = res.badgeType ? ' ' + res.badgeType : (res.alt ? ' alt' : '');
+                        badge.className = 'wizard-result-badge' + typeClass;
+                        badge.textContent = res.badge;
+                        card.appendChild(badge);
+                    }
+
+                    const header = document.createElement('div');
+                    header.className = 'search-result-header';
+
+                    const titleSpan = document.createElement('span');
+                    titleSpan.className = 'search-result-title';
+                    titleSpan.textContent = res.item.title;
+                    header.appendChild(titleSpan);
+
+                    header.appendChild(createActionButtons(res.item.title, res.item.url, res.item.path));
+                    card.appendChild(header);
+
+                    if (res.note) {
+                        const note = document.createElement('div');
+                        note.className = 'wizard-result-note';
+                        note.textContent = res.note;
+                        card.appendChild(note);
+                    }
+
+                    if (res.warn) {
+                        const warn = document.createElement('div');
+                        warn.className = 'wizard-warn-box';
+                        warn.textContent = res.warn;
+                        card.appendChild(warn);
+                    }
+
+                    if (res.details) {
+                        const list = Array.isArray(res.details) ? res.details : [res.details];
+                        list.forEach(d => card.appendChild(createDetailsElement(d.title, d.html)));
+                    }
+
+                    main.appendChild(card);
+                });
+
+                if (Array.isArray(node.bottomDetails)) {
+                    node.bottomDetails.forEach(d => {
+                        const el = createDetailsElement(d.title, d.html, 'top-block');
+                        el.style.marginTop = '14px';
+                        main.appendChild(el);
+                    });
+                }
+
+                if (node.cleanInstallArch) {
+                    appendCleanInstallSuggestion(main, node.cleanInstallArch);
+                }
+
+                if (node.usbHint) {
+                    appendUsbSuggestion(main, ['Windows', node.usbHint]);
+                }
+
+                const footer = document.createElement('div');
+                footer.className = 'wizard-footer-switch';
+                const isWinBranch = wizardPathIds[0] === 'win';
+                footer.textContent = isWinBranch
+                    ? 'Нужна другая версия (например, 23H2/26H1) или особая редакция? '
+                    : 'Не нашли нужный вариант? ';
+                const switchBtn = document.createElement('button');
+                switchBtn.type = 'button';
+                switchBtn.className = 'wizard-link-btn';
+                switchBtn.textContent = isWinBranch
+                    ? 'Открыть полный список всех сборок →'
+                    : 'Открыть полный список всех разделов →';
+                switchBtn.addEventListener('click', () => setUiMode('classic', true));
+                footer.appendChild(switchBtn);
+                main.appendChild(footer);
+                return;
+            }
+
+            const qBox = document.createElement('div');
+            qBox.className = 'wizard-question-box';
+            const qTitle = document.createElement('h2');
+            qTitle.className = 'wizard-question-title';
+            qTitle.textContent = node.question;
+            const qSub = document.createElement('p');
+            qSub.className = 'wizard-question-sub';
+            qSub.textContent = node.subtitle || '';
+            qBox.appendChild(qTitle);
+            qBox.appendChild(qSub);
+            main.appendChild(qBox);
+
+            const grid = document.createElement('div');
+            grid.className = 'wizard-grid';
+
+            (node.options || []).forEach(opt => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'wizard-card';
+
+                const top = document.createElement('div');
+                top.className = 'wizard-card-top';
+
+                const iconSpan = document.createElement('span');
+                iconSpan.className = 'wizard-card-icon';
+                iconSpan.textContent = opt.icon || '📁';
+                top.appendChild(iconSpan);
+
+                if (opt.badge) {
+                    const badge = document.createElement('span');
+                    badge.className = 'wizard-badge' + (opt.badgeType ? ' ' + opt.badgeType : '');
+                    badge.textContent = opt.badge;
+                    top.appendChild(badge);
+                }
+                btn.appendChild(top);
+
+                const titleDiv = document.createElement('div');
+                titleDiv.className = 'wizard-card-title';
+                titleDiv.textContent = opt.title;
+                btn.appendChild(titleDiv);
+
+                if (opt.desc) {
+                    const descDiv = document.createElement('div');
+                    descDiv.className = 'wizard-card-desc';
+                    descDiv.textContent = opt.desc;
+                    btn.appendChild(descDiv);
+                }
+
+                btn.addEventListener('click', () => {
+                    wizardPathIds.push(opt.id);
+                    renderWizard();
+                });
+
+                grid.appendChild(btn);
+            });
+
+            main.appendChild(grid);
         }
 
 	const searchAliases = {
@@ -1821,6 +3617,7 @@
 
         function updateToolbar(path) {
             currentActivePath = path;
+            backSelectionBtn.style.display = 'none';
             if (path.length > 0 && !searchInput.value.trim()) {
                 selectionToolbar.style.display = 'flex';
                 selectionBreadcrumbs.textContent = path.join(' ➔ ');
@@ -1836,10 +3633,22 @@
             } catch (e) {}
         }
 
+        backSelectionBtn.addEventListener('click', () => {
+            if (uiMode === 'wizard' && wizardPathIds.length > 0) {
+                wizardPathIds.pop();
+                renderWizard();
+            }
+        });
+
         resetSelectionBtn.addEventListener('click', () => {
             main.innerHTML = '';
-            updateToolbar([]);
-            buildNext(main, data, [], true);
+            if (uiMode === 'wizard') {
+                wizardPathIds = [];
+                renderWizard();
+            } else {
+                updateToolbar([]);
+                buildNext(main, data, [], true);
+            }
         });
 
         shareSelectionBtn.addEventListener('click', () => {
@@ -1848,7 +3657,7 @@
                 shareSelectionBtn.textContent = '✓ Ссылка скопирована!';
                 shareSelectionBtn.classList.add('btn-green');
                 setTimeout(() => {
-                    shareSelectionBtn.textContent = '🔗 Поделиться разделом';
+                    shareSelectionBtn.textContent = '🔗 Поделиться';
                     shareSelectionBtn.classList.remove('btn-green');
                 }, 2000);
             }, () => {});
@@ -1856,7 +3665,6 @@
 
         searchInput.addEventListener('input', function(e) {
             const rawQuery = e.target.value.toLowerCase().trim();
-            
             if (!rawQuery) {
                 clearTimeout(searchTimeout);
                 searchResultsContainer.innerHTML = '';
@@ -1864,7 +3672,8 @@
                 searchMeta.style.display = 'none';
                 main.style.display = 'block';
                 searchResultsContainer.style.display = 'none';
-                updateToolbar(currentActivePath);
+                if (uiMode === 'wizard') renderWizard();
+                else updateToolbar(currentActivePath);
                 return;
             }
 
@@ -1886,11 +3695,9 @@
                     searchMeta.textContent = `Найдено совпадений: ${results.length} (нажмите Esc для сброса)`;
                     searchMeta.style.display = 'flex';
                     const fragment = document.createDocumentFragment();
-                    
                     results.forEach(res => {
                         const item = document.createElement('div');
                         item.className = 'search-result-item';
-                        
                         const breadcrumbs = res.path.slice(0, -1).join(' ➔ ');
                         const fileName = res.path[res.path.length - 1];
 
@@ -1901,16 +3708,12 @@
 
                         const header = document.createElement('div');
                         header.className = 'search-result-header';
-
                         const titleSpan = document.createElement('span');
                         titleSpan.className = 'search-result-title';
                         titleSpan.innerHTML = createSafeHighlightedHTML(fileName, tokens);
                         header.appendChild(titleSpan);
-
-                        const actions = createActionButtons(fileName, res.url, breadcrumbs);
-                        header.appendChild(actions);
+                        header.appendChild(createActionButtons(fileName, res.url, breadcrumbs));
                         item.appendChild(header);
-
                         fragment.appendChild(item);
                     });
                     searchResultsContainer.appendChild(fragment);
@@ -1922,6 +3725,10 @@
         });
 
         document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && uiChoiceModal.classList.contains('open')) {
+                setUiMode(uiMode, true);
+                return;
+            }
             if (e.key === 'Escape' && searchInput.value) {
                 searchInput.value = '';
                 searchInput.dispatchEvent(new Event('input'));
@@ -1975,7 +3782,6 @@
 
                 const actions = document.createElement('div');
                 actions.className = 'action-buttons-container';
-
                 const linkBtn = document.createElement('a');
                 linkBtn.className = 'search-result-btn btn-green';
                 linkBtn.href = safeUrl(toolUrl);
@@ -1992,7 +3798,6 @@
                 descDiv.className = 'usb-desc-text';
                 descDiv.textContent = usbDesc;
                 card.appendChild(descDiv);
-
                 container.appendChild(card);
             }
         }
@@ -2016,14 +3821,12 @@
 
             const keys = Object.keys(currentObj);
             if (keys.length === 0) return;
-            
             const isEndNode = keys.every(k => typeof currentObj[k] === 'string');
 
             if (isEndNode) {
                 if (keys.length === 1) {
                     const fileName = keys[0];
                     const url = currentObj[fileName];
-                    
                     container.appendChild(createDownloadCard(fileName, url, false, path));
                     appendUsbSuggestion(container, [...path, fileName]);
                     return;
@@ -2036,7 +3839,6 @@
 
                 const select = document.createElement('select');
                 select.setAttribute('aria-label', "Выберите файл");
-                
                 const defOpt = document.createElement('option');
                 defOpt.value = "";
                 defOpt.textContent = "Выберите файл";
@@ -2048,7 +3850,6 @@
                     opt.textContent = k;
                     select.appendChild(opt);
                 });
-
                 container.appendChild(select);
 
                 const isBitnessEnd = keys.some(k => k.includes('-bit') || k === 'ARM64');
@@ -2099,7 +3900,6 @@
             }
 
             const select = document.createElement('select');
-            
             let defaultOptionText = isRoot ? "Выберите, что хотите скачать или сделать" : "Выберите вариант";
             select.setAttribute('aria-label', isRoot ? defaultOptionText : 'Выберите: ' + (path[path.length - 1] || 'вариант'));
             
@@ -2114,7 +3914,6 @@
                 opt.textContent = k;
                 select.appendChild(opt);
             });
-            
             wrapper.appendChild(select);
 
             const isBitness = keys.some(k => k.includes('-bit') || k === 'ARM64');
@@ -2122,7 +3921,6 @@
             
             const staticDescDiv = document.createElement('div');
             staticDescDiv.className = 'desc';
-            
             if (path.length > 0 && path[0] === 'Windows') {
                 if (isBitness) {
                     staticDescDiv.textContent = bitnessDesc;
@@ -2140,12 +3938,10 @@
 
             const nextLevelContainer = document.createElement('div');
             wrapper.appendChild(nextLevelContainer);
-
             container.appendChild(wrapper);
             
             select.addEventListener('change', function() {
                 const val = this.value;
-                
                 nextLevelContainer.innerHTML = '';
                 selectionDescDiv.style.display = 'none';
                 selectionDescDiv.innerHTML = ''; 
@@ -2153,12 +3949,10 @@
                 if (val) {
                     updateToolbar([...path, val]);
                     const matchedDesc = findMatchedDesc(val);
-
                     if (matchedDesc) {
                         setSafeHTML(selectionDescDiv, matchedDesc); 
                         selectionDescDiv.style.display = 'block';
                     }
-                    
                     buildNext(nextLevelContainer, currentObj[val], [...path, val]);
                     if (!isRestoringHash) nextLevelContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                 } else {
@@ -2183,14 +3977,10 @@
                 document.body.appendChild(textArea);
                 textArea.focus();
                 textArea.select();
-
                 try {
                     const successful = document.execCommand('copy');
-                    if (successful) {
-                        onSuccess();
-                    } else {
-                        showInlineManualCopy();
-                    }
+                    if (successful) onSuccess();
+                    else showInlineManualCopy();
                 } catch (err) {
                     showInlineManualCopy();
                 } finally {
@@ -2224,17 +4014,12 @@
         document.addEventListener('click', function(e) {
             const favBtn = e.target.closest('[data-action="favorite"]');
             if (favBtn) {
-                const title = favBtn.getAttribute('data-title');
-                const url = favBtn.getAttribute('data-url');
-                const path = favBtn.getAttribute('data-path');
-                toggleFavorite(title, url, path);
+                toggleFavorite(favBtn.getAttribute('data-title'), favBtn.getAttribute('data-url'), favBtn.getAttribute('data-path'));
                 return;
             }
-
             const copyBtn = e.target.closest('[data-action="copy"]');
             if (copyBtn) {
                 const url = copyBtn.getAttribute('data-url');
-                
                 copyToClipboardFallback(url, copyBtn,
                     () => {
                         copyBtn.textContent = '✓ Скопировано!';
@@ -2253,57 +4038,73 @@
                         }, 3000);
                     }
                 );
-                return;
             }
         });
 
-	function restoreFromHash() {
+        function restoreFromHash() {
             isRestoringHash = true;
-            try {
-                main.innerHTML = '';
-                buildNext(main, data, [], true);
-                const rawHash = window.location.hash.replace(/^#/, '');
-                if (!rawHash) return;
-                const segments = rawHash.split('/').map(s => {
-                    try { return decodeURIComponent(s); } catch (e) { return s; }
-                }).filter(Boolean);
+            main.innerHTML = '';
+            const rawHash = window.location.hash.replace(/^#/, '');
+            const segments = rawHash ? rawHash.split('/').map(s => {
+                try { return decodeURIComponent(s); } catch (e) { return s; }
+            }).filter(Boolean) : [];
 
-                for (const seg of segments) {
-                    const selects = main.querySelectorAll('select');
-                    const lastSelect = selects[selects.length - 1];
-                    if (!lastSelect) break;
-                    const hasOpt = Array.from(lastSelect.options).some(o => o.value === seg);
-                    if (!hasOpt) break;
-                    lastSelect.value = seg;
-                    lastSelect.dispatchEvent(new Event('change'));
-                }
-            } finally {
+            if (segments[0] === 'wizard') {
+                uiMode = 'wizard';
+                updateUiModeButtons();
+                wizardPathIds = segments.slice(1);
+                renderWizard();
                 isRestoringHash = false;
+                return;
             }
+
+            if (segments.length > 0 && data[segments[0]]) {
+                uiMode = 'classic';
+                updateUiModeButtons();
+            }
+
+            if (uiMode === 'wizard') {
+                wizardPathIds = [];
+                renderWizard();
+                isRestoringHash = false;
+                return;
+            }
+
+            buildNext(main, data, [], true);
+            for (const seg of segments) {
+                const selects = main.querySelectorAll('select');
+                const lastSelect = selects[selects.length - 1];
+                if (!lastSelect) break;
+                const hasOpt = Array.from(lastSelect.options).some(o => o.value === seg);
+                if (!hasOpt) break;
+                lastSelect.value = seg;
+                lastSelect.dispatchEvent(new Event('change'));
+            }
+            isRestoringHash = false;
         }
 
+        updateUiModeButtons();
         restoreFromHash();
 
-        const toggleButton = document.getElementById('theme-toggle');
+        if (!hasStoredUiMode && !window.location.hash) {
+            uiChoiceModal.classList.add('open');
+        }
 
+        const toggleButton = document.getElementById('theme-toggle');
         function updateThemeIcon() {
             const isDark = document.body.classList.contains('dark-mode');
             document.getElementById('icon-sun').style.display = isDark ? 'block' : 'none';
             document.getElementById('icon-moon').style.display = isDark ? 'none' : 'block';
         }
-
         updateThemeIcon();
 
         toggleButton.onclick = function() {
             document.body.classList.toggle('dark-mode');
             try {
                 localStorage.setItem('wos:theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
-            } catch (e) {
-                console.warn("Не удалось сохранить тему в localStorage", e);
-            }
+            } catch (e) {}
             updateThemeIcon();
         };
-
     })();
     </script>
 </body>
